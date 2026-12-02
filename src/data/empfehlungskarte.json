@@ -43,7 +43,7 @@
       "items": [
         {
           "name": "Mezzelune ripiene con fichi e noci, servite in crema di datterini gialli",
-          "description": "Nudeln mit Feigen-Walnussfüllung, serviert an Gelbe-Kirschtomatensoße",
+          "description": "Nudeln mit Feigen-Walnuss-Füllung an Soße von gelben Kirschtomaten",
           "price": "19.50",
           "allergens": [
             "A",
@@ -66,7 +66,7 @@
           ]
         },
         {
-          "name": "Pappardelle con le guance di Manzo",
+          "name": "Pappardelle con le guance di manzo",
           "description": "Breite Bandnudeln mit Rinderbäckenstücken an Rotwein-Tomatensoße",
           "price": "22.50",
           "allergens": [
@@ -77,7 +77,7 @@
         },
         {
           "name": "Pizza con la bresaola Black Angus, crema di Piccadilly, zucchini e burrata",
-          "description": "Pizza mit Piccadilly-Creme, Black Angus Bresaola, gegrillte Zucchini und Burratakäse",
+          "description": "Pizza mit Piccadilly-Creme, Black-Angus-Bresaola, gegrillten Zucchini und Burratakäse",
           "price": "17.50",
           "allergens": [
             "A",
