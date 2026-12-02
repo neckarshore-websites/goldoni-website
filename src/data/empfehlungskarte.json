@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-11-27",
+  "updated": "2026-12-02",
   "categories": [
     {
       "id": "antipasti",
@@ -33,19 +33,6 @@
             "I",
             "N"
           ]
-        },
-        {
-          "name": "Minestrone della nonna servito con crostini",
-          "description": "Gemüsecremesuppe mit geröstetem Brot",
-          "price": "14.00",
-          "allergens": [
-            "A",
-            "G",
-            "I"
-          ],
-          "diet": [
-            "vegetarian"
-          ]
         }
       ]
     },
@@ -55,8 +42,8 @@
       "subtitle": "Pasta & Pizza",
       "items": [
         {
-          "name": "Mezzelune ripiene con crema di burrata e pomodoro in ragù di carciofi",
-          "description": "Nudeln mit Burrata-Tomatenfüllung an frischem Artischocken-Ragout",
+          "name": "Mezzelune ripiene con fichi e noci, servite in crema di datterini gialli",
+          "description": "Nudeln mit Feigen-Walnussfüllung, serviert an Gelbe-Kirschtomatensoße",
           "price": "19.50",
           "allergens": [
             "A",
@@ -79,25 +66,25 @@
           ]
         },
         {
-          "name": "Orecchiette alla vaccinara",
-          "description": "Kurze Nudeln mit Ochsenschwanz-Ragout an Tomaten-Rotweinsoße",
-          "price": "22.00",
+          "name": "Pappardelle con le guance di Manzo",
+          "description": "Breite Bandnudeln mit Rinderbäckenstücken an Rotwein-Tomatensoße",
+          "price": "22.50",
           "allergens": [
             "A",
-            "D",
             "C",
             "I"
           ]
         },
         {
-          "name": "Pizza bianca con stracciatella, scampi white Tiger e uova di quaglia",
-          "description": "Pizza (weiße Basis) mit Burratakäse, Garnelen und Wachtelei",
+          "name": "Pizza con la bresaola Black Angus, crema di Piccadilly, zucchini e burrata",
+          "description": "Pizza mit Piccadilly-Creme, Black Angus Bresaola, gegrillte Zucchini und Burratakäse",
           "price": "17.50",
           "allergens": [
             "A",
             "G",
             "C",
-            "B"
+            "1",
+            "2"
           ]
         }
       ]
@@ -108,13 +95,9 @@
       "subtitle": "Hauptgerichte",
       "items": [
         {
-          "name": "Fegato alla veneziana",
-          "description": "Kalbsleber nach venezianischer Art, mit Beilage",
-          "price": "29.00",
-          "allergens": [
-            "A",
-            "G"
-          ]
+          "name": "Cotoletta di vitello alla griglia lavica",
+          "description": "Kalbskotelett vom Lavastein-Grill, mit Beilage",
+          "price": "32.00"
         },
         {
           "name": "Spezzatino di cervo servito con tagliolini ai porcini",

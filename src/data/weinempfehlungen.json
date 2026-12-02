@@ -1,12 +1,12 @@
 {
   "weiss": [
     {
-      "name": "Greco",
-      "producer": "Statti",
-      "classification": "IGT",
-      "year": 2025,
-      "region": "Kalabrien",
-      "grapes": "100 % Greco Bianco",
+      "name": "Villa Angela",
+      "producer": "Velenosi",
+      "classification": "DOC",
+      "year": 2024,
+      "region": "Marken",
+      "grapes": "100 % Verdicchio di Jesi",
       "priceBottle": "30.00",
       "priceGlass": "8.50",
       "allergens": [
@@ -81,14 +81,14 @@
       ]
     },
     {
-      "name": "DUEDIDUE",
-      "producer": "Bonfante",
+      "name": "Ninfa",
+      "producer": "Velenosi",
       "classification": "DOC",
-      "year": 2018,
-      "region": "Piemont",
-      "grapes": "Cuvée Barbera, Cabernet Sauvignon",
-      "priceBottle": "40.00",
-      "priceGlass": "13.50",
+      "year": 2022,
+      "region": "Abruzzen",
+      "grapes": "Montepulciano-Cabernet S.-Merlot-Syrae",
+      "priceBottle": "35.00",
+      "priceGlass": "10.50",
       "allergens": [
         "S"
       ]
