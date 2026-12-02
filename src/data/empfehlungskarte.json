@@ -148,13 +148,17 @@
           ]
         },
         {
-          "name": "Schokoladensoufflé mit einer Kugel Vanilleeis",
+          "name": "Soufflé al cioccolato con gelato alla vaniglia",
+          "description": "Schokoladensoufflé mit einer Kugel Vanilleeis",
           "price": "8.50",
           "allergens": [
             "A",
             "C",
             "G",
             "H"
+          ],
+          "diet": [
+            "vegetarian"
           ]
         }
       ]
