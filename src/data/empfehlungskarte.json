@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "categories": [
     {
       "id": "antipasti",
@@ -57,12 +57,13 @@
           ]
         },
         {
-          "name": "Linguine con le vongole veraci, i cannolicchi ed i pomodorini",
-          "description": "Linguine mit Venus- und Schwertmuscheln und Kirschtomaten",
+          "name": "Linguine con cozze e romo",
+          "description": "Linguine mit Miesmuscheln, Steinbuttfiletsstücken und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
-            "N"
+            "N",
+            "D"
           ]
         },
         {
@@ -77,7 +78,7 @@
         },
         {
           "name": "Pizza con la bresaola Black Angus, crema di Piccadilly, zucchini e burrata",
-          "description": "Pizza mit Piccadilly-Creme, Black Angus Bresaola, gegrillte Zucchini und Burratakäse",
+          "description": "Pizza mit Piccadilly-Tomaten-Creme, Black Angus Bresaola, gegrillte Zucchini und Burratakäse",
           "price": "17.50",
           "allergens": [
             "A",
@@ -95,24 +96,37 @@
       "subtitle": "Hauptgerichte",
       "items": [
         {
-          "name": "Cotoletta di vitello alla griglia lavica",
-          "description": "Kalbskotelett vom Lavastein-Grill, mit Beilage",
-          "price": "32.00"
+          "name": "Fegato di vitello alla veneziana",
+          "description": "Kalbslebermedaillons nach venezianischer Art, dazu Beilage",
+          "price": "29.50",
+          "allergens": [
+            "S"
+          ]
         },
         {
-          "name": "Spezzatino di cervo servito con tagliolini ai porcini",
-          "description": "Hirschragout an Rotweinsoße, dazu Tagliolini mit Steinpilzen",
+          "name": "Cotoletta di vitello alla griglia lavica",
+          "description": "Kalbskotelett vom Lavastein-Grill, serviert auf scheiben auf Rucola und Granakäse-Raspeln mit Beilage",
+          "price": "32.00",
+          "allergens": [
+            "G"
+          ]
+        },
+        {
+          "name": "Cotolette di agnello paesano cucinate alla pizzaiola e servito con pasta",
+          "description": "Lammkotellets aus der Pfanne mit Oliven, Kapern und Origano, dazu Beilage",
           "price": "34.00",
           "allergens": [
             "I",
             "A",
-            "C"
+            "C",
+            "1",
+            "2"
           ]
         },
         {
-          "name": "Trance di tonno rosso alla plancia",
-          "description": "Thunfischsteak vom Lavastein-Grill, mit Beilage",
-          "price": "33.00",
+          "name": "Sogliola alla mugnaia",
+          "description": "Seezunge aus dem Ofen nach Müllerin Art (Butter-Zitrone-Petersilie) mit Beilage",
+          "price": "35.00",
           "allergens": [
             "A",
             "D",
@@ -120,9 +134,9 @@
           ]
         },
         {
-          "name": "Filetti di rombo al sughetto di limone e rosmarino",
-          "description": "Steinbuttfilets aus dem Ofen an Zitronen-Rosmarin-Creme, mit Beilage",
-          "price": "35.00",
+          "name": "Filetti di orata reale ai ferri",
+          "description": "Frische Royal Goldbrasse vom Lavastein-Grill, dazu Beilage",
+          "price": "30.00",
           "allergens": [
             "D"
           ]
