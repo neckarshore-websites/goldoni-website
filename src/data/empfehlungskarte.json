@@ -43,7 +43,7 @@
       "items": [
         {
           "name": "Mezzelune ripiene con fichi e noci, servite in crema di datterini gialli",
-          "description": "Nudeln mit Feigen-Walnussfüllung, serviert an Gelbe-Kirschtomatensoße",
+          "description": "Nudeln mit Feigen-Walnuss-Füllung an Soße von gelben Kirschtomaten",
           "price": "19.50",
           "allergens": [
             "A",
@@ -57,8 +57,8 @@
           ]
         },
         {
-          "name": "Linguine con cozze e romo",
-          "description": "Linguine mit Miesmuscheln, Steinbuttfiletsstücken und Kirschtomaten",
+          "name": "Linguine con cozze e rombo",
+          "description": "Linguine mit Miesmuscheln, Steinbuttfiletstücken und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
@@ -67,7 +67,7 @@
           ]
         },
         {
-          "name": "Pappardelle con le guance di Manzo",
+          "name": "Pappardelle con le guance di manzo",
           "description": "Breite Bandnudeln mit Rinderbäckenstücken an Rotwein-Tomatensoße",
           "price": "22.50",
           "allergens": [
@@ -78,7 +78,7 @@
         },
         {
           "name": "Pizza con la bresaola Black Angus, crema di Piccadilly, zucchini e burrata",
-          "description": "Pizza mit Piccadilly-Tomaten-Creme, Black Angus Bresaola, gegrillte Zucchini und Burratakäse",
+          "description": "Pizza mit Piccadilly-Tomaten-Creme, Black-Angus-Bresaola, gegrillten Zucchini und Burratakäse",
           "price": "17.50",
           "allergens": [
             "A",
@@ -105,15 +105,15 @@
         },
         {
           "name": "Cotoletta di vitello alla griglia lavica",
-          "description": "Kalbskotelett vom Lavastein-Grill, serviert auf scheiben auf Rucola und Granakäse-Raspeln mit Beilage",
+          "description": "Kalbskotelett vom Lavastein-Grill, in Scheiben auf Rucola und Granakäse-Raspeln, mit Beilage",
           "price": "32.00",
           "allergens": [
             "G"
           ]
         },
         {
-          "name": "Cotolette di agnello paesano cucinate alla pizzaiola e servito con pasta",
-          "description": "Lammkotellets aus der Pfanne mit Oliven, Kapern und Origano, dazu Beilage",
+          "name": "Cotolette di agnello paesano cucinate alla pizzaiola e servite con pasta",
+          "description": "Lammkoteletts aus der Pfanne mit Oliven, Kapern und Oregano, dazu Beilage",
           "price": "34.00",
           "allergens": [
             "I",
@@ -125,7 +125,7 @@
         },
         {
           "name": "Sogliola alla mugnaia",
-          "description": "Seezunge aus dem Ofen nach Müllerin Art (Butter-Zitrone-Petersilie) mit Beilage",
+          "description": "Seezunge aus dem Ofen nach Müllerinart (Butter, Zitrone, Petersilie), mit Beilage",
           "price": "35.00",
           "allergens": [
             "A",
