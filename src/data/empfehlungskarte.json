@@ -35,7 +35,7 @@
         },
         {
           "name": "Minestrone della nonna",
-          "description": "frische Gemüsesuppe nach Oma Art",
+          "description": "Frische Gemüsesuppe nach Omas Art",
           "price": "14.00",
           "allergens": [
             "G",
@@ -67,7 +67,7 @@
         },
         {
           "name": "Linguine con rombo e pomodorini",
-          "description": "Linguine mit Steinbuttfiletsstücken und Kirschtomaten",
+          "description": "Linguine mit Steinbuttfiletstücken und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
@@ -75,8 +75,8 @@
           ]
         },
         {
-          "name": "Pappardelle con pezzi di Entrecóte e carciofi al vino rosso",
-          "description": "Breite Bandnudeln mit Entrecótestücken und Artischocken an Rotwein-Tomatensoße",
+          "name": "Pappardelle con pezzi di entrecôte e carciofi al vino rosso",
+          "description": "Breite Bandnudeln mit Entrecôtestücken und Artischocken an Rotwein-Tomatensoße",
           "price": "22.50",
           "allergens": [
             "A",
@@ -113,7 +113,7 @@
         },
         {
           "name": "Coniglio alla cacciatora",
-          "description": "Kaninchenstücken nach Jäger Art mit Beilage",
+          "description": "Kaninchenstücke nach Jägerart, mit Beilage",
           "price": "28.00",
           "allergens": [
             "G",
