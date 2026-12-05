@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "categories": [
     {
       "id": "antipasti",
@@ -24,14 +24,22 @@
           ]
         },
         {
-          "name": "Cozze al vino bianco con crostini",
-          "description": "Miesmuscheln in Weißweinsoße mit warmen Crostini",
-          "price": "14.50",
+          "name": "Tagliere di affettato misto alla calabrese per 2 persone",
+          "description": "Auswahl verschiedener Salamis und Burratakäse für 2 Personen",
+          "price": "20.00",
           "allergens": [
             "A",
             "G",
-            "I",
-            "N"
+            "H"
+          ]
+        },
+        {
+          "name": "Minestrone della nonna",
+          "description": "frische Gemüsesuppe nach Oma Art",
+          "price": "14.00",
+          "allergens": [
+            "G",
+            "I"
           ]
         }
       ]
@@ -52,23 +60,23 @@
             "J",
             "N",
             "F",
+            "H",
             "2",
             "3"
           ]
         },
         {
-          "name": "Linguine con cozze e rombo",
-          "description": "Linguine mit Miesmuscheln, Steinbuttfiletstücken und Kirschtomaten",
+          "name": "Linguine con rombo e pomodorini",
+          "description": "Linguine mit Steinbuttfiletsstücken und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
-            "N",
             "D"
           ]
         },
         {
-          "name": "Pappardelle con le guance di manzo",
-          "description": "Breite Bandnudeln mit Rinderbäckenstücken an Rotwein-Tomatensoße",
+          "name": "Pappardelle con pezzi di Entrecóte e carciofi al vino rosso",
+          "description": "Breite Bandnudeln mit Entrecótestücken und Artischocken an Rotwein-Tomatensoße",
           "price": "22.50",
           "allergens": [
             "A",
@@ -104,21 +112,12 @@
           ]
         },
         {
-          "name": "Cotoletta di vitello alla griglia lavica",
-          "description": "Kalbskotelett vom Lavastein-Grill, in Scheiben auf Rucola und Granakäse-Raspeln, mit Beilage",
-          "price": "32.00",
+          "name": "Coniglio alla cacciatora",
+          "description": "Kaninchenstücken nach Jäger Art mit Beilage",
+          "price": "28.00",
           "allergens": [
-            "G"
-          ]
-        },
-        {
-          "name": "Cotolette di agnello paesano cucinate alla pizzaiola e servite con pasta",
-          "description": "Lammkoteletts aus der Pfanne mit Oliven, Kapern und Oregano, dazu Beilage",
-          "price": "34.00",
-          "allergens": [
+            "G",
             "I",
-            "A",
-            "C",
             "1",
             "2"
           ]
