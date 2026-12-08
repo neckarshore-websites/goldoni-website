@@ -61,6 +61,8 @@ const AUSNAHMEN: { item: string; code: string; grund: string }[] = [];
 const OFFEN: { item: string; code: string; seit: string; frage: string }[] = [
   { item: "Tiramisù", code: "C", seit: "2026-09-17",
     frage: "Klassisch mit rohem Ei zubereitet? Dann fehlt C." },
+  { item: "Pizza in crema di Piccadilly, con radicchio trevigiano, noci e gorgonzola", code: "H", seit: "2026-12-08",
+    frage: "Walnuss (noci) auf der Pizza, aber kein H auf der Karte. Fehlt H?" },
 ];
 
 /** Benannte Pruefungen, damit die Suite zaehlbar ist (#145) und Fehlschlaege einen Namen tragen. */
