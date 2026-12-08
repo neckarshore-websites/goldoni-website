@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "categories": [
     {
       "id": "antipasti",
@@ -85,8 +85,8 @@
           ]
         },
         {
-          "name": "Pizza con la bresaola Black Angus, crema di Piccadilly, zucchini e burrata",
-          "description": "Pizza mit Piccadilly-Tomaten-Creme, Black-Angus-Bresaola, gegrillten Zucchini und Burratakäse",
+          "name": "Pizza in crema di Piccadilly, con radicchio trevigiano, noci e gorgonzola",
+          "description": "Pizza mit Piccadilly-Tomaten-Creme, Gorgonzola, Walnuss und Radicchio Trevigiano",
           "price": "17.50",
           "allergens": [
             "A",
@@ -133,11 +133,13 @@
           ]
         },
         {
-          "name": "Filetti di orata reale ai ferri",
-          "description": "Frische Royal Goldbrasse vom Lavastein-Grill, dazu Beilage",
+          "name": "Zuppa di pesce con crostini",
+          "description": "Frische Fischsuppe serviert mit warmen Crostini",
           "price": "30.00",
           "allergens": [
-            "D"
+            "D",
+            "B",
+            "I"
           ]
         }
       ]
