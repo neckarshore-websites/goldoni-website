@@ -39,7 +39,7 @@ const RULES: Rule[] = [
   { code: "C", why: "Nr. 3 — Eier",
     words: ["uova", "frittata", "zabaione", "soufflé", "tiramisù", "tiramisu"] },
   { code: "D", why: "Nr. 4 — Fische",
-    words: ["salmone", "tonno", "tonnata", "tonnato", "acciughe", "rombo", "branzino", "baccalà", "orata", "pesce", "pescatrice", "lachs", "thunfisch", "seeteufel", "goldbrassefilets"] },
+    words: ["salmone", "tonno", "tonnata", "tonnato", "acciughe", "rombo", "branzino", "baccalà", "orata", "pesce", "pescatrice", "pescespada", "lachs", "thunfisch", "seeteufel", "goldbrassefilets"] },
   { code: "E", why: "Nr. 5 — Erdnuesse", words: ["arachidi", "erdnuss", "erdnüsse"] },
   { code: "F", why: "Nr. 6 — Sojabohnen", words: ["soia", "soja"] },
   { code: "G", why: "Nr. 7 — Milch",
@@ -51,7 +51,7 @@ const RULES: Rule[] = [
   { code: "K", why: "Nr. 11 — Sesamsamen", words: ["sesamo", "sesam"] },
   { code: "M", why: "Nr. 13 — Lupinen", words: ["lupini", "lupinen"] },
   { code: "N", why: "Nr. 14 — Weichtiere",
-    words: ["vongole", "cozze", "capesante", "ostriche", "polpo", "seppia", "austern", "muscheln", "jakobsmuscheln", "tintenfisch"] },
+    words: ["vongole", "cozze", "capesante", "ostriche", "polpo", "seppia", "calamari", "austern", "muscheln", "jakobsmuscheln", "tintenfisch"] },
 ];
 
 /** Geklaert: Regel trifft hier nicht zu. */

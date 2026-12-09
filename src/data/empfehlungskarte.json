@@ -53,7 +53,7 @@
       "items": [
         {
           "name": "Tortellacci ripieni al tartufo serviti in crema di datterini gialli",
-          "description": "Nudeln mit Truffelfüllung serviert an gelbe-kirschtomatensoße",
+          "description": "Nudeln mit Trüffelfüllung an Soße von gelben Kirschtomaten",
           "price": "20.50",
           "allergens": [
             "A",
@@ -69,7 +69,7 @@
         },
         {
           "name": "Linguine con la rana pescatrice e pomodorini",
-          "description": "Linguine mit Seeteufelnstücken und Kirschtomaten",
+          "description": "Linguine mit Seeteufelstücken und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
@@ -78,7 +78,7 @@
         },
         {
           "name": "Pappardelle con pezzi di coniglio alla cacciatora",
-          "description": "Breite Bandnudeln mit Kaninchenstücken",
+          "description": "Breite Bandnudeln mit Kaninchenstücken nach Jägerart",
           "price": "22.50",
           "allergens": [
             "A",
@@ -117,7 +117,7 @@
         },
         {
           "name": "Guancia di vitello al forno servita con contorno di riso",
-          "description": "“Kalbsbäckle” aus dem Ofen, mit Reis serviert",
+          "description": "„Kalbsbäckle“ aus dem Ofen, mit Reis serviert",
           "price": "32.00",
           "allergens": [
             "S",
@@ -136,7 +136,7 @@
         },
         {
           "name": "Freschissimi calamari alla plancia marinati alla mediterranea maniera",
-          "description": "frische Calamari vom Lavastein-Grill, mit Beilage",
+          "description": "Frische, mediterran marinierte Calamari vom Lavasteingrill, mit Beilage",
           "price": "30.00",
           "allergens": [
             "D",
