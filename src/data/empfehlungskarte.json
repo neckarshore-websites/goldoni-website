@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "categories": [
     {
       "id": "antipasti",
@@ -24,12 +24,11 @@
           ]
         },
         {
-          "name": "Tagliere di affettato misto alla calabrese per 2 persone",
-          "description": "Auswahl verschiedener Salamis und Burratakäse für 2 Personen",
-          "price": "20.00",
+          "name": "Carpaccio di pescespada marinato agli agrumi calabresi su cicoria rossa",
+          "description": "Mariniertes Schwertfischcarpaccio mit Zitrusvinaigrette auf rotem Chicoréebett",
+          "price": "16.50",
           "allergens": [
-            "A",
-            "G",
+            "D",
             "H"
           ]
         },
@@ -53,9 +52,9 @@
       "subtitle": "Pasta & Pizza",
       "items": [
         {
-          "name": "Mezzelune ripiene con fichi e noci, servite in crema di datterini gialli",
-          "description": "Nudeln mit Feigen-Walnuss-Füllung an Soße von gelben Kirschtomaten",
-          "price": "19.50",
+          "name": "Tortellacci ripieni al tartufo serviti in crema di datterini gialli",
+          "description": "Nudeln mit Truffelfüllung serviert an gelbe-kirschtomatensoße",
+          "price": "20.50",
           "allergens": [
             "A",
             "G",
@@ -69,8 +68,8 @@
           ]
         },
         {
-          "name": "Linguine con rombo e pomodorini",
-          "description": "Linguine mit Steinbuttfiletstücken und Kirschtomaten",
+          "name": "Linguine con la rana pescatrice e pomodorini",
+          "description": "Linguine mit Seeteufelnstücken und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
@@ -78,8 +77,8 @@
           ]
         },
         {
-          "name": "Pappardelle con pezzi di entrecôte e carciofi al vino rosso",
-          "description": "Breite Bandnudeln mit Entrecôtestücken und Artischocken an Rotwein-Tomatensoße",
+          "name": "Pappardelle con pezzi di coniglio alla cacciatora",
+          "description": "Breite Bandnudeln mit Kaninchenstücken",
           "price": "22.50",
           "allergens": [
             "A",
@@ -108,22 +107,21 @@
       "subtitle": "Hauptgerichte",
       "items": [
         {
-          "name": "Fegato di vitello alla veneziana",
-          "description": "Kalbslebermedaillons nach venezianischer Art, dazu Beilage",
-          "price": "29.50",
+          "name": "Piccata al limone",
+          "description": "Kalbsschnitzel an Zitronensoße, dazu Beilage",
+          "price": "32.00",
           "allergens": [
-            "S"
+            "A",
+            "G"
           ]
         },
         {
-          "name": "Coniglio alla cacciatora",
-          "description": "Kaninchenstücke nach Jägerart, mit Beilage",
-          "price": "28.00",
+          "name": "Guancia di vitello al forno servita con contorno di riso",
+          "description": "“Kalbsbäckle” aus dem Ofen, mit Reis serviert",
+          "price": "32.00",
           "allergens": [
-            "G",
-            "I",
-            "1",
-            "2"
+            "S",
+            "I"
           ]
         },
         {
@@ -137,13 +135,11 @@
           ]
         },
         {
-          "name": "Zuppa di pesce con crostini",
-          "description": "Frische Fischsuppe, serviert mit warmen Crostini",
+          "name": "Freschissimi calamari alla plancia marinati alla mediterranea maniera",
+          "description": "frische Calamari vom Lavastein-Grill, mit Beilage",
           "price": "30.00",
           "allergens": [
             "D",
-            "B",
-            "I",
             "N"
           ]
         }
