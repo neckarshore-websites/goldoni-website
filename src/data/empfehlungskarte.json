@@ -25,7 +25,7 @@
         },
         {
           "name": "Carpaccio di volvarielle con rucola e scaglie di grana",
-          "description": "Austernpilzcarpaccio auf Rucolasalat-Bett und Granakäse-Raspeln",
+          "description": "Austernpilzcarpaccio auf Rucolabett mit Granakäse-Raspeln",
           "price": "15.00",
           "allergens": [
             "G"
@@ -68,7 +68,7 @@
         },
         {
           "name": "Linguine con le vongole veraci e pomodorini",
-          "description": "Linguine mit Venus-Miesmuscheln und Kirschtomaten",
+          "description": "Linguine mit Venusmuscheln und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
@@ -127,7 +127,7 @@
         },
         {
           "name": "Fantastica zuppa di pesce alla Caciuppo stile",
-          "description": "frische Fischsuppe nach Caciuppo Art",
+          "description": "Frische Fischsuppe nach Caciuppo-Art",
           "price": "32.00",
           "allergens": [
             "A",
