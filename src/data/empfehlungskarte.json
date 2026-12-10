@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "categories": [
     {
       "id": "antipasti",
@@ -24,12 +24,11 @@
           ]
         },
         {
-          "name": "Carpaccio di pescespada marinato agli agrumi calabresi su cicoria rossa",
-          "description": "Mariniertes Schwertfischcarpaccio mit Zitrusvinaigrette auf rotem Chicoréebett",
-          "price": "16.50",
+          "name": "Carpaccio di volvarielle con rucola e scaglie di grana",
+          "description": "Austernpilzcarpaccio auf Rucolasalat-Bett und Granakäse-Raspeln",
+          "price": "15.00",
           "allergens": [
-            "D",
-            "H"
+            "G"
           ]
         },
         {
@@ -68,22 +67,24 @@
           ]
         },
         {
-          "name": "Linguine con la rana pescatrice e pomodorini",
-          "description": "Linguine mit Seeteufelstücken und Kirschtomaten",
+          "name": "Linguine con le vongole veraci e pomodorini",
+          "description": "Linguine mit Venus-Miesmuscheln und Kirschtomaten",
           "price": "23.00",
           "allergens": [
             "A",
-            "D"
+            "N"
           ]
         },
         {
           "name": "Pappardelle con pezzi di coniglio alla cacciatora",
-          "description": "Breite Bandnudeln mit Kaninchenstücken nach Jägerart",
-          "price": "22.50",
+          "description": "Breite Bandnudeln mit Kaninchenstücken, Kapern und Oliven",
+          "price": "19.50",
           "allergens": [
             "A",
             "C",
-            "I"
+            "I",
+            "1",
+            "2"
           ]
         },
         {
@@ -125,13 +126,15 @@
           ]
         },
         {
-          "name": "Sogliola alla mugnaia",
-          "description": "Seezunge aus dem Ofen nach Müllerinart (Butter, Zitrone, Petersilie), mit Beilage",
-          "price": "35.00",
+          "name": "Fantastica zuppa di pesce alla Caciuppo stile",
+          "description": "frische Fischsuppe nach Caciuppo Art",
+          "price": "32.00",
           "allergens": [
             "A",
             "D",
-            "G"
+            "N",
+            "B",
+            "I"
           ]
         },
         {
