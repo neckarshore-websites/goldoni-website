@@ -6,6 +6,7 @@ import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PhoneIcon } from "@/components/PhoneIcon";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { HolidayBanner, isSummerClosureWindow } from "@/components/HolidayBanner";
+import { WeeklyCardTeaser } from "@/components/WeeklyCardTeaser";
 import { WinterHoursBanner } from "@/components/WinterHoursBanner";
 import { StructuredData } from "@/components/StructuredData";
 import { SundayBanner } from "@/components/SundayBanner";
@@ -145,6 +146,10 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The weekly card comes first after the hero: it is what changes, and
+          nobody scrolled down to it (agent-bridge#62). */}
+      <WeeklyCardTeaser />
+
       {/* Über uns teaser — on the deep Marinara field (red is the
           dominant colour of the restaurant interior: velvet wall, sugo,
           tomato). Replaces the former Plutarch "Philosophie" quote with
@@ -181,50 +186,6 @@ export default function Home() {
             }}
           >
             Mehr über uns →
-          </Link>
-        </div>
-      </section>
-
-      {/* Empfehlungskarte teaser — Parmigiano-cream block sits between
-          the two deep colour bands above (Marinara) and below (Olive).
-          The cream-yellow gives the page a third colour beat without
-          shouting. */}
-      <section
-        className="px-6 py-20 sm:px-12 sm:py-24"
-        style={{
-          backgroundColor: "var(--color-bg-parmigiano)",
-          color: "var(--color-text)",
-        }}
-      >
-        <div className="mx-auto max-w-3xl text-center">
-          <p
-            className="mb-3 text-xs uppercase tracking-[0.25em]"
-            style={{ color: "var(--color-brand-olive)" }}
-          >
-            Diese Woche
-          </p>
-          <h2
-            className="mb-6 text-3xl sm:text-4xl"
-            style={{ color: "var(--color-heading-italian)" }}
-          >
-            Aktuelle Wochenkarte
-          </h2>
-          <p
-            className="mx-auto mb-8 max-w-xl"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            Saisonale Gerichte, Wochenangebote und Wein-Tipps — was die
-            Küche heute besonders empfiehlt.
-          </p>
-          <Link
-            href="/wochenkarte"
-            className="inline-block rounded-md px-6 py-3 text-base font-medium transition-opacity hover:opacity-90"
-            style={{
-              backgroundColor: "var(--color-accent)",
-              color: "#FAFAFA",
-            }}
-          >
-            Zur Wochenkarte &rarr;
           </Link>
         </div>
       </section>

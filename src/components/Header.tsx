@@ -98,16 +98,18 @@ export function Header() {
       </nav>
 
       {/* Mobile sub-nav — same brand-pill logic, smaller pills.
-          overflow-x-auto + hidden scrollbar = silent scroll fallback
-          if labels grow past the viewport width on small phones
-          (iPhone SE 375px etc.). On wider mobile (≥ 414px) all four
-          pills currently fit in one row centered. */}
+          The five links need about 490px, so on every phone the row scrolls.
+          It starts at the first link: centred overflow cut "Wochenkarte" off
+          on the left, where nobody can scroll to (agent-bridge#62). The auto
+          margins centre the row again as soon as it fits. The scrollbar is
+          hidden, so the fade on the right edge says that there is more; the
+          end padding lets the last link scroll clear of it. */}
       <div
         className="border-t px-4 py-2 md:hidden"
         style={{ borderColor: "var(--color-noir-border)" }}
       >
         <NavLinks
-          className="flex justify-center gap-2 overflow-x-auto text-sm [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mr-4 flex gap-2 overflow-x-auto pr-10 text-sm [-ms-overflow-style:none] [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] min-[540px]:mr-0 min-[540px]:pr-0 min-[540px]:[mask-image:none] [&::-webkit-scrollbar]:hidden [&>li:first-child]:ml-auto [&>li:last-child]:mr-auto"
           linkClassName="inline-block px-2.5 py-1"
         />
       </div>

@@ -6,7 +6,7 @@ const REVIEWS = reviewsData as readonly GoogleReview[];
 
 /**
  * ReviewsSection — Google reviews as a horizontally scrollable rail of
- * editorial cards. Sits between Empfehlungskarte (parmigiano block)
+ * editorial cards. Sits between "Das Haus" (marinara block)
  * and Feiern (olive block) so the social-proof beat lands right
  * before the celebration-CTA.
  *
