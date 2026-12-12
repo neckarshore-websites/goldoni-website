@@ -90,3 +90,16 @@ export function formatMenuDate(iso: string): string {
   if (!year || !month || !day || month < 1 || month > 12) return iso;
   return `${day}. ${MENU_MONTHS_DE[month - 1]} ${year}`;
 }
+
+/**
+ * The dishes the homepage teaser shows: the first dish of each of the first
+ * `count` categories, in the card's own order (agent-bridge#62). With today's
+ * card that is a starter, a pasta and a main course; desserts come last on the
+ * card and stay out. No editorial pick, so a new weekly card changes the
+ * teaser without a second edit.
+ */
+export function teaserDishes(menu: Menu, count = 3): MenuItem[] {
+  return menu.categories
+    .flatMap((category) => category.items.slice(0, 1))
+    .slice(0, count);
+}
