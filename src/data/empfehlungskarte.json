@@ -76,8 +76,8 @@
           ]
         },
         {
-          "name": "Pappardelle con la guacia di vitello al pomodoro",
-          "description": "Breite Bandnudeln mit “Kalbsbäckle” in einer Tomaten-Rotweinsoße",
+          "name": "Pappardelle con la guancia di vitello al pomodoro",
+          "description": "Breite Bandnudeln mit „Kalbsbäckle“ in einer Tomaten-Rotweinsoße",
           "price": "19.50",
           "allergens": [
             "A",
@@ -87,7 +87,7 @@
         },
         {
           "name": "Pizza calzone ripiena con pomodoro giallo, porchetta e bufala",
-          "description": "Pizza Calzone mit gelbe-Kirschtomaten, Buffelmozzarella und Spanferkel",
+          "description": "Gefüllte Pizza Calzone mit gelben Kirschtomaten, Büffelmozzarella und Spanferkel",
           "price": "17.50",
           "allergens": [
             "A",
