@@ -40,9 +40,13 @@ Bevor du etwas schreibst, prüfe immer mit `grep -rln "<wein-name-aus-pdf>" src/
 
 ## Process
 
+**Durchlauf ohne Rückfragen (Founder 2026-12-13):** „Runterladen, auswerten, hoch, einfügen, hochladen, Bilder löschen. Das ist die Aufgabe, nicht mich fragen.“ Wer sagt „neue Karte ist da, lad sie hoch“, hat damit den ganzen Ablauf beauftragt: Anhang speichern, einarbeiten, PR 1 mergen, PR 2 öffnen, Live prüfen, Dateien löschen, Mail in den Papierkorb (Schritt 7). Keine Frage nach Speicherort, keine Frage vor dem Aufräumen. Fragen an Silvio gehören in PR 2, nicht an den Founder.
+
 ### 1. Quelle einlesen
 
-**Wo die Karte ankommt (Founder 2026-12-09):** Silvio schickt die Karte per Mail an das Postfach `german@rauhut.com`, **nie an Gmail**. Das Gmail-Werkzeug (`rauhutgerman@gmail.com`) findet sie deshalb nicht: Eine Gmail-Suche ohne Treffer heißt nicht, dass keine neue Karte da ist. Absender ist `info@goldoni-online.de`, der Betreff wechselt (2026-12-08: „Neue E-Karte“). Erster Weg: der Skill `mailbox-autopilot:manage` (Suche nach Absender `goldoni` seit dem letzten Kartendatum), so am 2026-12-08 gefunden. Den Speicherort für den Anhang fragt der Skill beim Founder ab. Zweiter Weg: Der Founder liest dieses Postfach in Apple Mail. Der Anhang ist eine LibreOffice-Datei `YYYYMMDDekarte.odt` (das Datum ist das der Karte, nicht das der Mail). Nach dem Öffnen liegt sie unter `~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/<UUID>/`. Frag nach dem Pfad, wenn der Founder ihn nicht nennt. Lesen: die Datei in ein eigenes leeres Verzeichnis im Scratchpad kopieren, mit `unzip` entpacken und den Text aus `content.xml` ziehen (Absätze an `</text:p>` trennen, Tags entfernen). Im PR-Text nennst du Dateiname, sha256 und Eingangszeit. Das Repo ist öffentlich: Die Postfachadresse gehört in diesen Skill, nicht in jeden PR-Text.
+**Wo die Karte ankommt (Founder 2026-12-09):** Silvio schickt die Karte per Mail an das Postfach `german@rauhut.com`, **nie an Gmail**. Das Gmail-Werkzeug (`rauhutgerman@gmail.com`) findet sie deshalb nicht: Eine Gmail-Suche ohne Treffer heißt nicht, dass keine neue Karte da ist. Absender ist `info@goldoni-online.de`, der Betreff wechselt (2026-12-08: „Neue E-Karte“, 2026-12-12: „neue Update“), der Mailtext ist oft nur die Signatur. Erster Weg: der Skill `mailbox-autopilot:manage` (`manage search --sender goldoni --since <letztes Kartendatum>`, dann `manage read --uid <UID>` für die Anhangsliste), so am 2026-12-08 und 2026-12-12 gefunden. **Speicherort steht fest, nicht fragen:** `manage save-attachment --uid <UID> --index <N> --out <scratchpad>/ekarte-YYYYMMDD/YYYYMMDDekarte.odt` in ein eigenes, leeres Verzeichnis im Session-Scratchpad. Dieser Pfad ist die stehende Vorgabe des Founders für den Mailbox-Skill. Die CLI meldet sha256 und Größe gleich mit. Zweiter Weg: Der Founder liest dieses Postfach in Apple Mail. Der Anhang ist eine LibreOffice-Datei `YYYYMMDDekarte.odt` (das Datum ist das der Karte, nicht das der Mail). Nach dem Öffnen liegt sie unter `~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/<UUID>/`, die jüngste `*.odt` dort per `find … -mtime -3` suchen. Lesen: die Datei in ein eigenes leeres Verzeichnis im Scratchpad kopieren, mit `unzip` entpacken und den Text aus `content.xml` ziehen (Absätze an `</text:p>` trennen, Tags entfernen). Im PR-Text nennst du Dateiname, sha256 und Eingangszeit. Das Repo ist öffentlich: Die Postfachadresse gehört in diesen Skill, nicht in jeden PR-Text.
+
+**Erst die Änderungen finden, dann einarbeiten:** Meist wechseln nur zwei, drei Gerichte. Vergleich jede Kartenzeile mit der Live-JSON (`src/data/*.json` auf `main`): Gleicher italienischer Name und gleicher Preis heißt unverändert, und die Zeile behält ihren Live-Text (linus.md, Punkt 2d). Eingetragen werden nur die geänderten Zeilen. Am 2026-12-12 waren es drei Gerichte, alle Weine blieben gleich.
 
 Wenn der User ein PDF liefert: mit `Read` oder dem entsprechenden PDF-Reader-Tool öffnen. Wenn nur Text/Foto: Mehrdeutigkeiten halten die Karte nicht auf. PR 1 nimmt die Lesart nach linus.md, Punkt 2, und die Frage kommt in PR 2.
 
@@ -235,6 +239,14 @@ Komplettes Content-Update der Empfehlungskarte vom Inhaber (Quelle: `<dateiname>
 
 PR 1 mit `gh pr create --base main` öffnen, der Titel beginnt mit `wochenkarte:`. Danach zeigst du die geänderten Dateien (`gh pr diff <n> --name-only`) und wartest auf die Pflicht-Checks (`gh pr checks <n> --watch --required`). Dann mergst du selbst mit `gh pr merge <n> --squash`, nie mit `--admin`. Anschließend öffnest du PR 2 mit den Korrekturen und den Fragen an Silvio.
 
+### 7. Live prüfen und aufräumen
+
+Ohne Rückfrage, sobald PR 1 gemergt und PR 2 offen ist:
+
+1. **Live prüfen:** `curl -sL https://ristorante-goldoni.de/empfehlungen | grep -c '<neuer Gerichtsname>'`. Das `-L` ist nötig, denn die Seite antwortet zuerst mit einem 308-Redirect, und ohne `-L` zählt das Kommando 0 Treffer, auch wenn die Karte längst live ist (2026-12-13 so passiert). Der Vercel-Status am Merge-Commit (`gh api repos/<repo>/commits/<sha>/status`) muss `success` sein.
+2. **Dateien löschen:** das Verzeichnis `ekarte-YYYYMMDD` im Scratchpad und jede Kopie einer älteren Karte, die du zum Vergleich geholt hast.
+3. **Mail in den Papierkorb (Founder 2026-12-13):** Ist die Karte verarbeitet, bleibt die Mail nicht im Posteingang. Der Papierkorb reicht, falls jemand nachschauen will. Mit dem Skill `mailbox-autopilot:cleanup` erst den Probelauf `mailbox-autopilot delete --account=rauhut --sender info@goldoni-online.de --subject-contains "<Betreff, ASCII>" --json`, dann prüfen, dass `affected_uids` genau die UID der Kartenmail ist. **Nie nur nach Absender filtern:** Im Posteingang liegen auch andere Mails von Silvio (2026-12-13: vier, darunter eine Antwort auf eine Kontaktanfrage), die nicht zur Karte gehören. Trifft der Probelauf genau diese eine Mail, folgt `--apply --expect-count 1`. Trifft er mehr oder weniger, wird nichts gelöscht, und der Fall kommt in den Report.
+
 ## Pitfalls — Lessons Learned
 
 | Stolperstein | Erkennungsmerkmal | Lösung |
@@ -278,3 +290,5 @@ Sollte zeigen:
 - [ ] PR 1 ist auf grünen Pflicht-Checks selbst gemergt, die Karte ist live (linus.md, `GOLDONI WEEKLY CARD — LIVE FIRST`)
 - [ ] PR 2 mit allen Korrekturen, Abweichungen und Fragen an Silvio ist geöffnet und wartet auf den Founder
 - [ ] Wird der Merge von PR 1 verweigert, wird das nicht umgangen: die Verweigerung kommt in den Report, der Founder mergt
+- [ ] Neue Gerichte per `curl -sL` auf der Live-Seite gefunden
+- [ ] Heruntergeladene Kartendateien gelöscht, Kartenmail im Papierkorb (Schritt 7)
