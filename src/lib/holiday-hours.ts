@@ -12,6 +12,11 @@
  * went to the owner. The banner shows the list as given; change the three
  * `time` values below if the answer differs.
  *
+ * Founder 2026-12-15 (Linus' session, screenshot of the live banner): open
+ * 6 to 10 January in one row, the 6th named as the Baden-Württemberg holiday
+ * it is; closed for a week from Monday 11 January (Betriebsferien), back on
+ * Wednesday 20 January. The banner therefore stays up through the closure.
+ *
  * Only DEVIATIONS from the regular week (SITE.hours) are listed, plus the
  * public holidays guests ask about even when nothing changes (26 Dec, 6 Jan).
  *
@@ -50,7 +55,7 @@ export const HOLIDAY_GROUPS: HolidayGroup[] = [
     intro: "Zusätzlich dienstags ab 18:00 geöffnet.",
   },
   { id: "christmas", title: "Weihnachten & Silvester" },
-  { id: "january", title: "Erste Januarwoche" },
+  { id: "january", title: "Januar" },
 ];
 
 const EVENING = "18:00–22:30";
@@ -70,15 +75,15 @@ export const HOLIDAY_DAYS: HolidayDay[] = [
   { date: "2027-01-01", group: "christmas", holiday: "Neujahr", time: null },
   { date: "2027-01-03", group: "january", time: EVENING },
   { date: "2027-01-04", group: "january", holiday: "Ruhetage", time: null, until: "2027-01-05" },
-  { date: "2027-01-06", group: "january", holiday: "Heilige Drei Könige", time: EVENING },
-  { date: "2027-01-10", group: "january", time: EVENING },
+  { date: "2027-01-06", group: "january", holiday: "auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },
+  { date: "2027-01-11", group: "january", holiday: "Betriebsferien", time: null, until: "2027-01-19" },
 ];
 
-/** First day back on the regular week (Wed 13 Jan; Mon/Tue 11–12 are rest days). */
-export const REGULAR_FROM = "2027-01-13";
+/** First day back on the regular week (Wed 20 Jan, after the closure of 11–19 Jan). */
+export const REGULAR_FROM = "2027-01-20";
 
-/** The banner hides from this Berlin calendar day on (Mon 11 Jan 2027). */
-export const BANNER_HIDDEN_FROM = "2027-01-11";
+/** The banner hides from this Berlin calendar day on (Wed 20 Jan 2027). */
+export const BANNER_HIDDEN_FROM = "2027-01-20";
 
 /** Master switch: false hides the banner everywhere except /sandbox. */
 export const BANNER_ENABLED = true;
@@ -103,12 +108,14 @@ export function shortLabel(iso: string): string {
   return `${WEEKDAYS_SHORT[weekday]} ${d}.${m}.`;
 }
 
-/** Row label, a range for `until` rows: "Mo 4. + Di 5.1." */
+/** Row label, a range for `until` rows: two days "Mo 4. + Di 5.1.", longer "Mi 6. – So 10.1." */
 export function dayLabel(day: HolidayDay): string {
   if (!day.until) return shortLabel(day.date);
   const a = parts(day.date);
   const b = parts(day.until);
-  return `${WEEKDAYS_SHORT[a.weekday]} ${a.d}. + ${WEEKDAYS_SHORT[b.weekday]} ${b.d}.${b.m}.`;
+  const days = Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86_400_000);
+  const sep = days === 1 ? " + " : " – ";
+  return `${WEEKDAYS_SHORT[a.weekday]} ${a.d}.${sep}${WEEKDAYS_SHORT[b.weekday]} ${b.d}.${b.m}.`;
 }
 
 /** "2027-01-13" -> "Mittwoch, 13. Januar" */
@@ -154,9 +161,16 @@ export function stripSummary(today: string): string | null {
   const closed: string[] = [];
   if (today <= "2026-12-25") closed.push("24.–25.12.");
   if (today <= "2027-01-01") closed.push("31.12.–1.1.");
+  if (today <= "2027-01-19") closed.push("11.–19.1.");
   const parts: string[] = [];
-  if (closed.length) parts.push(`${closed.join(" und ")} geschlossen`);
+  if (today >= "2027-01-02") {
+    if (today <= "2027-01-05") parts.push("4.–5.1. Ruhetage");
+    if (today <= "2027-01-10") parts.push("6.–10.1. geöffnet");
+  }
+  if (closed.length) {
+    const list = closed.length > 1 ? `${closed.slice(0, -1).join(", ")} und ${closed[closed.length - 1]}` : closed[0];
+    parts.push(`${list} geschlossen`);
+  }
   if (today <= "2026-12-29") parts.push("im Dezember auch dienstags geöffnet");
-  if (parts.length === 0) parts.push("4.–5.1. Ruhetage, 6.1. geöffnet");
   return parts.join(" · ");
 }
