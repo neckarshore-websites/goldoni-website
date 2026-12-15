@@ -12,13 +12,13 @@ import {
  * WinterHoursBanner — special opening hours over Christmas and New Year 2026/27.
  *
  * Variant B of the draft artifact, chosen by the Founder on 2026-11-15: one
- * tile, three blocks (December Tuesdays, Christmas & New Year's Eve, first
- * week of January). Data and date logic live in `src/lib/holiday-hours.ts`.
+ * tile, three blocks (December Tuesdays, Christmas & New Year's Eve,
+ * January). Data and date logic live in `src/lib/holiday-hours.ts`.
  *
  * Shows only what deviates from the regular week, and only days still ahead:
  * the page regenerates every 6 hours (`revalidate` on the pages that use it),
  * so a past day drops out within that window and the tile disappears on
- * Monday, 11 January 2027.
+ * Wednesday, 20 January 2027.
  *
  * Colour: marinara, the deep red of the Tavola palette, with mozzarella text
  * and parmigiano accents — the same pairs the site already uses on
