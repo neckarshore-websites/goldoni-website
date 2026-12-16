@@ -124,7 +124,7 @@
         },
         {
           "name": "Bistecche di pesce spada in sughetto di capperi, origano fresco e olive",
-          "description": "Schwertfischsteak aus der Pfanne mit Oliven, Kapern und origano, mit Beilage",
+          "description": "Schwertfischsteak aus der Pfanne mit Oliven, Kapern und frischem Oregano, mit Beilage",
           "price": "33.00",
           "allergens": [
             "D",
@@ -135,7 +135,7 @@
         },
         {
           "name": "Sogliola al limone",
-          "description": "frische Seezunge an Zitronensoße, mit Beilage",
+          "description": "Frische Seezunge an Zitronensoße, mit Beilage",
           "price": "35.00",
           "allergens": [
             "D"
@@ -149,7 +149,8 @@
       "subtitle": "Desserts",
       "items": [
         {
-          "name": "Gefüllte Windbeutel umhüllt mit weißer Milchcreme",
+          "name": "Nuvole di bignè in manto di crema di latte",
+          "description": "Gefüllte Windbeutel umhüllt mit weißer Milchcreme",
           "price": "8.50",
           "allergens": [
             "A",
