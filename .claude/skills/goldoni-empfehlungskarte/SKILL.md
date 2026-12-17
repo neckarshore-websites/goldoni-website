@@ -46,6 +46,10 @@ Bevor du etwas schreibst, prüfe immer mit `grep -rln "<wein-name-aus-pdf>" src/
 
 **Wo die Karte ankommt (Founder 2026-12-09):** Silvio schickt die Karte per Mail an das Postfach `german@rauhut.com`, **nie an Gmail**. Das Gmail-Werkzeug (`rauhutgerman@gmail.com`) findet sie deshalb nicht: Eine Gmail-Suche ohne Treffer heißt nicht, dass keine neue Karte da ist. Absender ist `info@goldoni-online.de`, der Betreff wechselt (2026-12-08: „Neue E-Karte“, 2026-12-12: „neue Update“), der Mailtext ist oft nur die Signatur. Erster Weg: der Skill `mailbox-autopilot:manage` (`manage search --sender goldoni --since <letztes Kartendatum>`, dann `manage read --uid <UID>` für die Anhangsliste), so am 2026-12-08 und 2026-12-12 gefunden. **Speicherort steht fest, nicht fragen:** `manage save-attachment --uid <UID> --index <N> --out <scratchpad>/ekarte-YYYYMMDD/YYYYMMDDekarte.odt` in ein eigenes, leeres Verzeichnis im Session-Scratchpad. Dieser Pfad ist die stehende Vorgabe des Founders für den Mailbox-Skill. Die CLI meldet sha256 und Größe gleich mit. Zweiter Weg: Der Founder liest dieses Postfach in Apple Mail. Der Anhang ist eine LibreOffice-Datei `YYYYMMDDekarte.odt` (das Datum ist das der Karte, nicht das der Mail). Nach dem Öffnen liegt sie unter `~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/<UUID>/`, die jüngste `*.odt` dort per `find … -mtime -3` suchen. Lesen: die Datei in ein eigenes leeres Verzeichnis im Scratchpad kopieren, mit `unzip` entpacken und den Text aus `content.xml` ziehen (Absätze an `</text:p>` trennen, Tags entfernen). Im PR-Text nennst du Dateiname, sha256 und Eingangszeit. Das Repo ist öffentlich: Die Postfachadresse gehört in diesen Skill, nicht in jeden PR-Text.
 
+**Wenn die Absendersuche nichts findet, ist das kein Beweis.** Am 2026-12-15 lieferte `manage search --sender goldoni --since 2026-12-13` dreimal 0 Treffer, obwohl die Kartenmail im Posteingang lag. Gefunden hat sie erst eine Suche nur nach Datum. Nachgestellt am 2026-12-17 im Papierkorb, findet dieselbe Suche die Mail. Die Ursache ist nicht gemessen, und die volle Absenderadresse statt `goldoni` hat dort nichts geändert. Deshalb gilt: Ergibt die Absendersuche 0, folgt immer die Suche nur nach Datum, mit einem Tag Vorlauf und hohem Limit (`manage search --since <Tag vor dem erwarteten Eingang> --limit 1000`). Die Ergebnisliste filterst du selbst auf `goldoni`. Ohne `--limit` zeigt die Suche höchstens 20 Mails, und die Kartenmail kann außerhalb dieser 20 liegen. Erst wenn auch diese Suche nichts findet, ist keine neue Karte da.
+
+**Offene Fragen an Silvio zuerst lesen.** Bevor du eine Frage für PR 2 formulierst, liest du die offenen Fragen nach. Sie stehen in Linus' Aufgabenliste, Zeile `L-1210-GOLDONI-SILVIO-QUESTIONS` (`neckarshore-planning`, `docs/process/sessions/linus.yaml` auf `origin/main`), und in der Liste `OFFEN` in `tests/delivery/allergen-rules.test.ts`. Eine Frage, die dort schon offen ist, stellst du nicht neu. PR 2 nennt sie mit ihrer Nummer als „weiter offen“. Fragen zu Gerichten, die die Karte verlassen haben, sind erledigt, und auch das schreibst du in PR 2.
+
 **Erst die Änderungen finden, dann einarbeiten:** Meist wechseln nur zwei, drei Gerichte. Vergleich jede Kartenzeile mit der Live-JSON (`src/data/*.json` auf `main`): Gleicher italienischer Name und gleicher Preis heißt unverändert, und die Zeile behält ihren Live-Text (linus.md, Punkt 2d). Eingetragen werden nur die geänderten Zeilen. Am 2026-12-12 waren es drei Gerichte, alle Weine blieben gleich.
 
 Wenn der User ein PDF liefert: mit `Read` oder dem entsprechenden PDF-Reader-Tool öffnen. Wenn nur Text/Foto: Mehrdeutigkeiten halten die Karte nicht auf. PR 1 nimmt die Lesart nach linus.md, Punkt 2, und die Frage kommt in PR 2.
@@ -74,6 +78,16 @@ Französische Lehnwörter mit Diakritika sind beizubehalten: `Crème Fraîche` (
 Wenn das Inhaber-PDF selbst ASCII-transliteriert ist (alte Microsoft-Word-Vorlagen tun das gerne, oder OCR-Fehler): der Skill MUSS beim Einarbeiten konvertieren. Wir spiegeln das PDF nicht 1:1, wir produzieren publikationsreifen deutschen Text.
 
 Italienische Speisenamen bleiben unverändert (Original-Sprache).
+
+#### Jedes Gericht hat einen italienischen Namen
+
+Die Seite zeigt für jedes Gericht einen italienischen Namen, auch wenn die gedruckte Karte nur Deutsch hat (Founder 2026-12-15). Druckt Silvio ein Gericht nur auf Deutsch, suchst du zuerst, ob es schon einmal einen italienischen Namen hatte. Das prüfst du mit der deutschen Beschreibung in der Git-Historie:
+
+```bash
+cd ~/Developer/projects/neckarshore-websites/goldoni-website && git log -p -S '<Teil der deutschen Beschreibung>' -- src/data/empfehlungskarte.json | grep -E '^[-+] *"name"'
+```
+
+Gibt es einen früheren Namen, übernimmst du ihn wörtlich und erfindest keinen neuen. Gibt es keinen, übersetzt du ihn einmal, und Silvio bekommt den Namen in PR 2 zur Bestätigung. Hintergrund: Der Windbeutel bekam am 2026-10-21 seinen Namen „Nuvole di bignè in manto di crema di latte“ (8b02f2c). Später ging der Name verloren, weil die deutsche Zeile der Karte neu abgeschrieben wurde. Regel 2d (Live-Text behalten) greift nur, wenn der italienische Name gleich bleibt, und ein Gericht ohne italienischen Namen hat nichts, das gleich bleiben kann. Die Übernahme eines früheren Namens ist eine Korrektur und gehört in PR 2, nicht in PR 1.
 
 ### 2. Allergen-Codes validieren
 
@@ -246,6 +260,7 @@ Ohne Rückfrage, sobald PR 1 gemergt und PR 2 offen ist:
 1. **Live prüfen:** `curl -sL https://ristorante-goldoni.de/empfehlungen | grep -c '<neuer Gerichtsname>'`. Das `-L` ist nötig, denn die Seite antwortet zuerst mit einem 308-Redirect, und ohne `-L` zählt das Kommando 0 Treffer, auch wenn die Karte längst live ist (2026-12-13 so passiert). Der Vercel-Status am Merge-Commit (`gh api repos/<repo>/commits/<sha>/status`) muss `success` sein.
 2. **Dateien löschen:** das Verzeichnis `ekarte-YYYYMMDD` im Scratchpad und jede Kopie einer älteren Karte, die du zum Vergleich geholt hast.
 3. **Mail in den Papierkorb (Founder 2026-12-13):** Ist die Karte verarbeitet, bleibt die Mail nicht im Posteingang. Der Papierkorb reicht, falls jemand nachschauen will. Mit dem Skill `mailbox-autopilot:cleanup` erst den Probelauf `mailbox-autopilot delete --account=rauhut --sender info@goldoni-online.de --subject-contains "<Betreff, ASCII>" --json`, dann prüfen, dass `affected_uids` genau die UID der Kartenmail ist. **Nie nur nach Absender filtern:** Im Posteingang liegen auch andere Mails von Silvio (2026-12-13: vier, darunter eine Antwort auf eine Kontaktanfrage), die nicht zur Karte gehören. Trifft der Probelauf genau diese eine Mail, folgt `--apply --expect-count 1`. Trifft er mehr oder weniger, wird nichts gelöscht, und der Fall kommt in den Report.
+   **Kartenmail ohne Betreff:** Das Werkzeug kann nicht nach UID löschen, und ohne Betreff lässt sich die Kartenmail nicht von Silvios anderen Mails trennen (2026-12-15: UID 29108; ein Probelauf mit `--limit 1` traf die falsche Mail). Dann löschst du nichts. Du nennst dem Founder Eingangszeit und Absender, und er schiebt die Mail selbst in den Papierkorb.
 
 ## Pitfalls — Lessons Learned
 
@@ -288,6 +303,8 @@ Sollte zeigen:
 - [ ] Branch gepusht
 - [ ] PR auf `main` geöffnet, Test-Plan + Body-Template gefüllt
 - [ ] PR 1 ist auf grünen Pflicht-Checks selbst gemergt, die Karte ist live (linus.md, `GOLDONI WEEKLY CARD — LIVE FIRST`)
+- [ ] Offene Silvio-Fragen gelesen, keine davon neu gestellt (Schritt 1)
+- [ ] Jedes Gericht hat einen italienischen Namen, frühere Namen aus der Git-Historie übernommen (Schritt 1)
 - [ ] PR 2 mit allen Korrekturen, Abweichungen und Fragen an Silvio ist geöffnet und wartet auf den Founder
 - [ ] Wird der Merge von PR 1 verweigert, wird das nicht umgangen: die Verweigerung kommt in den Report, der Founder mergt
 - [ ] Neue Gerichte per `curl -sL` auf der Live-Seite gefunden
