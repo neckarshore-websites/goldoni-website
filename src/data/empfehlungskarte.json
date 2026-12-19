@@ -120,7 +120,7 @@
           ]
         },
         {
-          "name": "Fiorentina originale (1600g) alla griglia",
+          "name": "Fiorentina originale (1600 g) alla griglia",
           "description": "Fiorentina-Steak (1600 g für 2 Personen) vom Lavastein-Grill",
           "price": "110.00",
           "allergens": [
@@ -182,7 +182,8 @@
           ]
         },
         {
-          "name": "Creme Brúlee",
+          "name": "Crème brûlée",
+          "description": "Gebrannte Creme mit Karamellkruste",
           "price": "8.00",
           "allergens": [
             "A",
