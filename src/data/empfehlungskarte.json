@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "categories": [
     {
       "id": "antipasti",
@@ -9,35 +9,35 @@
       "subtitle": "Vorspeisen",
       "items": [
         {
+          "name": "Cozze al pomodoro servito con bruschettone",
+          "description": "Miesmuscheln an Tomatensoße mit geröstetem Brot serviert",
+          "price": "14.50",
+          "allergens": [
+            "A",
+            "D",
+            "N"
+          ]
+        },
+        {
+          "name": "Carpaccio di bresaola con rucola e petali di Grana Padano",
+          "description": "Luftgetrockneter Rinderschinken von Black Angus auf Rucolabett und Granakäse-Raspeln",
+          "price": "16.00",
+          "allergens": [
+            "G",
+            "2",
+            "15"
+          ]
+        },
+        {
           "name": "Parmigiana di melanzane fatta con mozzarella e scamorza affumicata",
           "description": "Frittierte Auberginentürmchen mit geräuchertem Scamorzakäse und Mozzarella",
-          "price": "15.50",
+          "price": "15.00",
           "allergens": [
             "A",
             "G",
             "2",
             "3",
             "5"
-          ],
-          "diet": [
-            "vegetarian"
-          ]
-        },
-        {
-          "name": "Carpaccio di volvarielle con rucola e scaglie di grana",
-          "description": "Austernpilzcarpaccio auf Rucolabett mit Granakäse-Raspeln",
-          "price": "15.00",
-          "allergens": [
-            "G"
-          ]
-        },
-        {
-          "name": "Minestrone della nonna",
-          "description": "Frische Gemüsesuppe nach Omas Art",
-          "price": "14.00",
-          "allergens": [
-            "G",
-            "I"
           ],
           "diet": [
             "vegetarian"
@@ -51,8 +51,8 @@
       "subtitle": "Pasta & Pizza",
       "items": [
         {
-          "name": "Tortellacci ripieni al tartufo serviti in crema di datterini gialli",
-          "description": "Nudeln mit Trüffelfüllung an Soße von gelben Kirschtomaten",
+          "name": "Tortellacci ripieni al tartufo serviti in crema di Grana Padano",
+          "description": "Nudeln mit Trüffelfüllung serviert an Granakäse-Creme",
           "price": "20.50",
           "allergens": [
             "A",
@@ -67,18 +67,18 @@
           ]
         },
         {
-          "name": "Linguine con le cozze e pomodorini",
-          "description": "Linguine mit Miesmuscheln und Kirschtomaten",
-          "price": "20.00",
+          "name": "Linguine con vongole e pomodorini",
+          "description": "Linguine mit Venusmuschel und Kirschtomaten",
+          "price": "22.00",
           "allergens": [
             "A",
             "N"
           ]
         },
         {
-          "name": "Strozzapreti con pezzi di coniglio alla cacciatora",
-          "description": "Priesterwürger mit Kaninchenstückchen in einer Tomatensoße",
-          "price": "19.50",
+          "name": "Strozzapreti con le cosce di pollo e pinoli in crema di pomodoro",
+          "description": "Priesterwürger mit Hähnchenkeule (BIO) in einer Tomatensoße",
+          "price": "18.00",
           "allergens": [
             "A",
             "C",
@@ -86,8 +86,8 @@
           ]
         },
         {
-          "name": "Pizza con la porchetta, spinaci e uovo",
-          "description": "Pizza mit Spanferkel, Spinat und Ei",
+          "name": "Pizza con la pancetta e pesto di basilico incoronata da burrata",
+          "description": "Pizza mit Schweinebauchspeck, Basilikumpesto und Burratakäse",
           "price": "17.50",
           "allergens": [
             "A",
@@ -103,20 +103,12 @@
       "subtitle": "Hauptgerichte",
       "items": [
         {
-          "name": "Tagliata di manzo servita alla Toscana",
-          "description": "Rib-Eye Dry Aged vom Lavastein-Grill auf Rucolabett und Granakäse-Raspeln",
+          "name": "Bistecca alla pizzaiola",
+          "description": "Entrecote aus der Pfanne an Tomatensoße mit schwarze Olive, Kappern und Origano",
           "price": "32.00",
           "allergens": [
             "A",
             "G"
-          ]
-        },
-        {
-          "name": "Fegato di vitello alla veneziana",
-          "description": "Kalbslebermedaillons nach venezianischer Art, dazu Beilage",
-          "price": "29.50",
-          "allergens": [
-            "S"
           ]
         },
         {
@@ -128,19 +120,16 @@
           ]
         },
         {
-          "name": "Bistecche di pesce spada in sughetto di capperi, origano fresco e olive",
-          "description": "Schwertfischsteak aus der Pfanne mit Oliven, Kapern und frischem Oregano, mit Beilage",
-          "price": "33.00",
+          "name": "Filetti di orata reale ai ferri",
+          "description": "Frische Royal Goldbrasse vom Lavastein-Grill, dazu Beilage",
+          "price": "32.00",
           "allergens": [
-            "D",
-            "S",
-            "1",
-            "2"
+            "D"
           ]
         },
         {
-          "name": "Sogliola al limone",
-          "description": "Frische Seezunge an Zitronensoße, mit Beilage",
+          "name": "Filetti di rombo al forno al sughetto di limone e menta",
+          "description": "frische Steinbuttfilets aus dem Ofen an Zitronen-Minzesoße, mit Beilage",
           "price": "35.00",
           "allergens": [
             "D"
