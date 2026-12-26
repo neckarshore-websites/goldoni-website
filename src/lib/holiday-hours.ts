@@ -5,17 +5,16 @@
  * 2026-11-15 (screenshot in Linus' session). Founder answers the same day:
  * Mon 4 and Tue 5 January are ordinary rest days; the banner is visible
  * immediately; the Wolt button stays as it is (the owner sets holiday hours
- * at Wolt himself).
- *
- * OPEN at the time of writing: Sundays 27 Dec, 3 Jan and 10 Jan are listed
- * with 18:00–22:30 only, while a normal Sunday opens at 12:00. The question
- * went to the owner. The banner shows the list as given; change the three
- * `time` values below if the answer differs.
+ * at Wolt himself). The Sundays are listed with 18:00–22:30, while a normal
+ * Sunday opens at 12:00.
  *
  * Founder 2026-12-15 (Linus' session, screenshot of the live banner): open
  * 6 to 10 January in one row, the 6th named as the Baden-Württemberg holiday
  * it is; closed for a week from Monday 11 January (Betriebsferien), back on
  * Wednesday 20 January. The banner therefore stays up through the closure.
+ *
+ * Founder 2026-12-26: open every day from Saturday 2 to Sunday 10 January. The
+ * rest days of Mon 4 and Tue 5 January are dropped, the hours stay.
  *
  * Only DEVIATIONS from the regular week (SITE.hours) are listed, plus the
  * public holidays guests ask about even when nothing changes (26 Dec, 6 Jan).
@@ -36,8 +35,8 @@ export type HolidayDay = {
   /** "HH:MM–HH:MM", or null when closed. */
   time: string | null;
   /**
-   * Optional last day for a closed range shown as one row
-   * (e.g. the two rest days 4–5 January).
+   * Optional last day for a range shown as one row
+   * (e.g. the closure of 11–19 January).
    */
   until?: string;
 };
@@ -73,9 +72,7 @@ export const HOLIDAY_DAYS: HolidayDay[] = [
   { date: "2026-12-29", group: "christmas", time: EVENING },
   { date: "2026-12-31", group: "christmas", holiday: "Silvester", time: null },
   { date: "2027-01-01", group: "christmas", holiday: "Neujahr", time: null },
-  { date: "2027-01-03", group: "january", time: EVENING },
-  { date: "2027-01-04", group: "january", holiday: "Ruhetage", time: null, until: "2027-01-05" },
-  { date: "2027-01-06", group: "january", holiday: "auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },
+  { date: "2027-01-02", group: "january", holiday: "täglich, auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },
   { date: "2027-01-11", group: "january", holiday: "Betriebsferien", time: null, until: "2027-01-19" },
 ];
 
@@ -108,7 +105,7 @@ export function shortLabel(iso: string): string {
   return `${WEEKDAYS_SHORT[weekday]} ${d}.${m}.`;
 }
 
-/** Row label, a range for `until` rows: two days "Mo 4. + Di 5.1.", longer "Mi 6. – So 10.1." */
+/** Row label, a range for `until` rows: two days "Mo 4. + Di 5.1.", longer "Sa 2. – So 10.1." */
 export function dayLabel(day: HolidayDay): string {
   if (!day.until) return shortLabel(day.date);
   const a = parts(day.date);
@@ -163,10 +160,7 @@ export function stripSummary(today: string): string | null {
   if (today <= "2027-01-01") closed.push("31.12.–1.1.");
   if (today <= "2027-01-19") closed.push("11.–19.1.");
   const parts: string[] = [];
-  if (today >= "2027-01-02") {
-    if (today <= "2027-01-05") parts.push("4.–5.1. Ruhetage");
-    if (today <= "2027-01-10") parts.push("6.–10.1. geöffnet");
-  }
+  if (today >= "2027-01-02" && today <= "2027-01-10") parts.push("2.–10.1. täglich geöffnet");
   if (closed.length) {
     const list = closed.length > 1 ? `${closed.slice(0, -1).join(", ")} und ${closed[closed.length - 1]}` : closed[0];
     parts.push(`${list} geschlossen`);
