@@ -9,7 +9,7 @@
       "subtitle": "Vorspeisen",
       "items": [
         {
-          "name": "Carpaccio di pescespada marinato agli agrumi calabresi sú radicchio",
+          "name": "Carpaccio di pescespada marinato agli agrumi calabresi su radicchio",
           "description": "Mariniertes Schwertfischcarpaccio mit Zitrusvinaigrette auf Radicchiosalat",
           "price": "16.50",
           "allergens": [
@@ -51,7 +51,7 @@
       "items": [
         {
           "name": "Quadrati ripieni con cacio e pepe in crema Aurora",
-          "description": "Nudeln mit Pfeffer-Käsefüllung an frischem Tomaten-Sahnecreme",
+          "description": "Nudeln mit Käse-Pfeffer-Füllung an frischer Tomaten-Sahnecreme",
           "price": "18.50",
           "allergens": [
             "A",
@@ -72,12 +72,13 @@
           "price": "22.00",
           "allergens": [
             "A",
+            "D",
             "N"
           ]
         },
         {
           "name": "Strozzapreti con le cosce di pollo in crema di pomodoro",
-          "description": "Priesterwürger mit Hähnchenkeule (BIO) in einer Tomatensoße",
+          "description": "Priesterwürger mit „Bio“-Hähnchenkeule in einer Tomatensoße",
           "price": "18.00",
           "allergens": [
             "A",
@@ -131,9 +132,10 @@
         },
         {
           "name": "Grigliata di pesce misto (gambero, salmone e rana pescatrice)",
-          "description": "Gemischte Fischplatte vom Grill (Lachs, Black Tiger ú Seeteufel), mit Beilage",
+          "description": "Gemischte Fischplatte vom Grill (Lachs, Black-Tiger-Garnele und Seeteufel), mit Beilage",
           "price": "38.00",
           "allergens": [
+            "B",
             "D",
             "N"
           ]
