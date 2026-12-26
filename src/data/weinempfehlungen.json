@@ -14,14 +14,14 @@
       ]
     },
     {
-      "name": "Tenaci",
-      "producer": "Zorzettig",
-      "classification": "DOC",
+      "name": "Greco",
+      "producer": "Statti",
+      "classification": "IGT",
       "year": 2025,
-      "region": "Friaul",
-      "grapes": "100 % Sauvignon Blanc",
-      "priceBottle": "32.00",
-      "priceGlass": "9.00",
+      "region": "Kalabrien",
+      "grapes": "100 % Greco Bianco",
+      "priceBottle": "30.00",
+      "priceGlass": "8.50",
       "allergens": [
         "S"
       ]
@@ -81,14 +81,14 @@
       ]
     },
     {
-      "name": "Ninfa",
-      "producer": "Velenosi",
-      "classification": "DOC",
-      "year": 2022,
-      "region": "Abruzzen",
-      "grapes": "Cuvée Montepulciano, Cabernet Sauvignon, Merlot, Syrah",
-      "priceBottle": "35.00",
-      "priceGlass": "10.50",
+      "name": "Napoleone",
+      "producer": "La Presa",
+      "classification": "IGT",
+      "year": 2019,
+      "region": "Venetien",
+      "grapes": "Corvina, Cabernet S., Merlot",
+      "priceBottle": "42.00",
+      "priceGlass": "14.00",
       "allergens": [
         "S"
       ]

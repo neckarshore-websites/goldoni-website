@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-22",
+  "updated": "2026-12-26",
   "categories": [
     {
       "id": "antipasti",
@@ -9,13 +9,12 @@
       "subtitle": "Vorspeisen",
       "items": [
         {
-          "name": "Cozze al pomodoro servite con bruschettone",
-          "description": "Miesmuscheln an Tomatensoße mit geröstetem Brot serviert",
-          "price": "14.50",
+          "name": "Carpaccio di pescespada marinato agli agrumi calabresi sú radicchio",
+          "description": "Mariniertes Schwertfischcarpaccio mit Zitrusvinaigrette auf Radicchiosalat",
+          "price": "16.50",
           "allergens": [
-            "A",
             "D",
-            "N"
+            "H"
           ]
         },
         {
@@ -51,24 +50,25 @@
       "subtitle": "Pasta & Pizza",
       "items": [
         {
-          "name": "Tortellacci ripieni al tartufo serviti in crema di Grana Padano",
-          "description": "Nudeln mit Trüffelfüllung serviert an Granakäse-Creme",
-          "price": "20.50",
+          "name": "Quadrati ripieni con cacio e pepe in crema Aurora",
+          "description": "Nudeln mit Pfeffer-Käsefüllung an frischem Tomaten-Sahnecreme",
+          "price": "18.50",
           "allergens": [
             "A",
+            "D",
             "G",
             "I",
             "J",
             "N",
+            "B",
+            "S",
             "F",
-            "H",
-            "2",
-            "3"
+            "H"
           ]
         },
         {
-          "name": "Linguine con vongole e pomodorini",
-          "description": "Linguine mit Venusmuscheln und Kirschtomaten",
+          "name": "Linguine con le cozze e rombo",
+          "description": "Linguine mit Miesmuscheln und Steinbuttstücken",
           "price": "22.00",
           "allergens": [
             "A",
@@ -76,8 +76,8 @@
           ]
         },
         {
-          "name": "Strozzapreti con le cosce di pollo e pinoli in crema di pomodoro",
-          "description": "Priesterwürger mit „Bio“-Hähnchenkeule und Pinienkernen in einer Tomatensoße",
+          "name": "Strozzapreti con le cosce di pollo in crema di pomodoro",
+          "description": "Priesterwürger mit Hähnchenkeule (BIO) in einer Tomatensoße",
           "price": "18.00",
           "allergens": [
             "A",
@@ -108,7 +108,9 @@
           "price": "32.00",
           "allergens": [
             "A",
-            "G"
+            "G",
+            "1",
+            "2"
           ]
         },
         {
@@ -120,19 +122,20 @@
           ]
         },
         {
-          "name": "Filetti di orata reale ai ferri",
-          "description": "Frische Royal Goldbrasse vom Lavastein-Grill, dazu Beilage",
+          "name": "Filetti di orata al sughetto di limone",
+          "description": "Frische Royal Goldbrasse aus der Pfanne an Zitronensoße, dazu Beilage",
           "price": "32.00",
           "allergens": [
             "D"
           ]
         },
         {
-          "name": "Filetti di rombo al forno al sughetto di limone e menta",
-          "description": "Frische Steinbuttfilets aus dem Ofen an Zitronen-Minz-Soße, mit Beilage",
-          "price": "35.00",
+          "name": "Grigliata di pesce misto (gambero, salmone e rana pescatrice)",
+          "description": "Gemischte Fischplatte vom Grill (Lachs, Black Tiger ú Seeteufel), mit Beilage",
+          "price": "38.00",
           "allergens": [
-            "D"
+            "D",
+            "N"
           ]
         }
       ]
@@ -142,20 +145,6 @@
       "name": "Dolci",
       "subtitle": "Desserts",
       "items": [
-        {
-          "name": "Nuvole di bignè in manto di crema di latte",
-          "description": "Gefüllte Windbeutel umhüllt mit weißer Milchcreme",
-          "price": "8.50",
-          "allergens": [
-            "A",
-            "C",
-            "G",
-            "H"
-          ],
-          "diet": [
-            "vegetarian"
-          ]
-        },
         {
           "name": "Soufflé al cioccolato con gelato alla vaniglia",
           "description": "Schokoladensoufflé mit einer Kugel Vanilleeis",

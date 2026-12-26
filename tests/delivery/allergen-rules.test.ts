@@ -61,6 +61,8 @@ const AUSNAHMEN: { item: string; code: string; grund: string }[] = [];
 const OFFEN: { item: string; code: string; seit: string; frage: string }[] = [
   { item: "Tiramisù", code: "C", seit: "2026-09-17",
     frage: "Klassisch mit rohem Ei zubereitet? Dann fehlt C." },
+  { item: "Linguine con le cozze e rombo", code: "D", seit: "2026-12-26",
+    frage: "Steinbutt im Gericht, D (Fisch) steht nicht auf der Karte. Fehlt D?" },
 ];
 
 /** Benannte Pruefungen, damit die Suite zaehlbar ist (#145) und Fehlschlaege einen Namen tragen. */
