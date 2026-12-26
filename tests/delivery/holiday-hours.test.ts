@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { FAQS } from "../../src/data/faqs";
 import {
   BANNER_HIDDEN_FROM,
   HOLIDAY_DAYS,
@@ -11,6 +13,7 @@ import {
   stripSummary,
   upcomingGroups,
 } from "../../src/lib/holiday-hours";
+import { SITE } from "../../src/lib/site";
 
 /**
  * The winter holiday banner (Founder 2026-11-15, variant B). The 2026 summer
@@ -102,6 +105,20 @@ check("strip summary only announces what is still ahead", () => {
   assert.equal(stripSummary("2027-01-07"), "2.–10.1. täglich geöffnet · 11.–19.1. geschlossen");
   assert.equal(stripSummary("2027-01-12"), "11.–19.1. geschlossen");
   assert.equal(stripSummary("2027-01-20"), null);
+});
+
+check("regular week: Wed to Sun evenings only, no Sunday afternoon (Founder 2026-12-26)", () => {
+  assert.deepEqual(SITE.hours.map((h) => [h.days, h.time]), [["Mi - So", "18:00 - 22:30"], ["Mo + Di", "geschlossen"]]);
+});
+
+// These texts are written by hand, so they do not follow SITE.hours on their own.
+check("no hand-written text promises an earlier Sunday", () => {
+  const texts: [string, string][] = [
+    ...FAQS.map((f): [string, string] => [f.question, f.answer]),
+    ...["src/app/layout.tsx", "src/lib/search/index-data.ts"].map((p): [string, string] => [p, readFileSync(p, "utf8")]),
+  ];
+  for (const [where, text] of texts) assert.doesNotMatch(text, /12:00|sonntags durchgehend/i, where);
+  assert.match(FAQS[0].answer, /Mittwoch bis Sonntag von 18:00 bis 22:30 Uhr/);
 });
 
 console.log(`\n${checks} checks passed`);

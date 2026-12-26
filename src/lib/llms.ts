@@ -24,11 +24,13 @@ export type LlmsLang = "de" | "en";
 const WEEKLY = empfehlungskarte as Menu;
 
 const DAYS_EN: Record<string, string> = {
+  "Mi - So": "Wednesday to Sunday",
   "Mi - Sa": "Wednesday to Saturday",
   So: "Sunday",
   "Mo + Di": "Monday and Tuesday",
 };
 const DAYS_DE: Record<string, string> = {
+  "Mi - So": "Mittwoch bis Sonntag",
   "Mi - Sa": "Mittwoch bis Samstag",
   So: "Sonntag",
   "Mo + Di": "Montag und Dienstag",

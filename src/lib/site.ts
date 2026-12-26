@@ -49,8 +49,9 @@ export type DeliveryPartner = {
  * Still exported separately although it now lives in DELIVERY: the internal
  * preview route and the e-mail signatures reference it by name.
  *
- * HOURS: Sunday now matches on both sides (12:00–22:30). The remaining gap is
- * Wed–Sat — Storefront 16:30, this site 18:00 — and it is INTENTIONAL, owner
+ * HOURS: Sunday was 12:00–22:30 on both sides until 2026-12-26; this site now
+ * says 18:00, and the owner sets the Storefront himself. The gap on Wed–Sat —
+ * Storefront 16:30, this site 18:00 — is INTENTIONAL, owner
  * decision 2026-07-26: pizza production for delivery starts before the dining
  * room opens, so the delivery window legitimately runs wider. Do NOT "fix" the
  * site's hours to match; they describe the restaurant, not the kitchen.
@@ -131,9 +132,10 @@ export const SITE = {
   // Footer renders the windows, structured-data emits one
   // OpeningHoursSpecification per window. Keep times as "HH:MM - HH:MM"
   // (ASCII hyphen) — the schema builder splits on it.
+  // Founder 2026-12-26: no Sunday afternoon opening until further notice
+  // (it ran 12:00 - 22:30 from 2026-07-26).
   hours: [
-    { days: "Mi - Sa", time: "18:00 - 22:30" },
-    { days: "So", time: "12:00 - 22:30" },
+    { days: "Mi - So", time: "18:00 - 22:30" },
     { days: "Mo + Di", time: "geschlossen" },
   ],
 

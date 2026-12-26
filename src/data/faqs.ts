@@ -30,11 +30,11 @@ export const FAQS: readonly Faq[] = [
   {
     question: "Wann hat das Ristorante Goldoni geöffnet?",
     answer:
-      "Mittwoch bis Samstag von 18:00 bis 22:30 Uhr. Sonntags durchgehend von 12:00 bis 22:30 Uhr. Montag und Dienstag haben wir geschlossen.",
+      "Mittwoch bis Sonntag von 18:00 bis 22:30 Uhr. Montag und Dienstag haben wir geschlossen.",
   },
   {
     question: "Wie kann ich einen Tisch reservieren?",
-    answer: `Am liebsten per Telefon unter ${SITE.phoneDisplay}. Wir nehmen Reservierungen während unserer Öffnungszeiten entgegen — Mi–Sa ab 18:00 Uhr und sonntags durchgehend ab 12:00 Uhr.`,
+    answer: `Am liebsten per Telefon unter ${SITE.phoneDisplay}. Wir nehmen Reservierungen während unserer Öffnungszeiten entgegen — Mittwoch bis Sonntag ab 18:00 Uhr.`,
   },
   {
     question: "Bietet das Goldoni Lieferung an?",

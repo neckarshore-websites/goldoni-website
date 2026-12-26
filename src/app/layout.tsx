@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s — Ristorante Goldoni",
   },
   description:
-    "Italienisch verliebte Küche im Stuttgarter Westen. Neu: sonntags durchgehend 12:00–22:30 Uhr. Mi–Sa ab 18:00. Reinsburgstraße 151.",
+    "Italienisch verliebte Küche im Stuttgarter Westen. Mittwoch bis Sonntag 18:00–22:30 Uhr geöffnet. Reinsburgstraße 151.",
   metadataBase: new URL("https://ristorante-goldoni.de"),
   openGraph: {
     title: "Ristorante Goldoni — Bella Italia in Stuttgart",

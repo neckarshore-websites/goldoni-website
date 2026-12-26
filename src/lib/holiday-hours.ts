@@ -5,8 +5,7 @@
  * 2026-11-15 (screenshot in Linus' session). Founder answers the same day:
  * Mon 4 and Tue 5 January are ordinary rest days; the banner is visible
  * immediately; the Wolt button stays as it is (the owner sets holiday hours
- * at Wolt himself). The Sundays are listed with 18:00–22:30, while a normal
- * Sunday opens at 12:00.
+ * at Wolt himself).
  *
  * Founder 2026-12-15 (Linus' session, screenshot of the live banner): open
  * 6 to 10 January in one row, the 6th named as the Baden-Württemberg holiday
