@@ -59,8 +59,10 @@ function bannerHasExpired(): boolean {
  * (12:00–14:30, owner-changed from the earlier 11:30 start).
  * 2026-07-26: Sunday became CONTINUOUS 12:00–22:30; copy rewritten, expiry
  * moved to 3 August so the strip covers the last Sunday before the closure.
+ * 2026-12-26: DISABLED — no Sunday afternoon opening until further notice
+ * (Founder). The copy below is wrong while that holds.
  */
-const BANNER_ENABLED = true;
+const BANNER_ENABLED: boolean = false;
 
 export function SundayBanner() {
   if (!BANNER_ENABLED || bannerHasExpired()) return null;
