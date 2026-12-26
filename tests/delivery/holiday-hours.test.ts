@@ -42,12 +42,12 @@ check("every December-group day is a Tuesday", () => {
 
 check("range rows read with a dash", () => {
   const rows = HOLIDAY_DAYS.filter((d) => d.until);
-  assert.deepEqual(rows.map(dayLabel), ["So 3. – So 10.1.", "Mo 11. – Di 19.1."]);
+  assert.deepEqual(rows.map(dayLabel), ["Sa 2. – So 10.1.", "Mo 11. – Di 19.1."]);
   assert.deepEqual(rows.map((r) => r.time), ["18:00–22:30", null]);
 });
 
-check("3 to 10 Jan open every day, no rest days, the 6th named as the holiday it is (Founder 2026-12-26)", () => {
-  const row = HOLIDAY_DAYS.find((d) => d.date === "2027-01-03");
+check("2 to 10 Jan open every day, no rest days, the 6th named as the holiday it is (Founder 2026-12-26)", () => {
+  const row = HOLIDAY_DAYS.find((d) => d.date === "2027-01-02");
   assert.ok(row);
   assert.equal(row.until, "2027-01-10");
   assert.match(row.holiday ?? "", /Heilige Drei Könige/);
@@ -82,9 +82,9 @@ check("past days drop out and emptied groups disappear", () => {
   assert.equal(dec27[0].days[0].date, "2026-12-27");
   const jan4 = upcomingGroups("2027-01-04");
   assert.deepEqual(jan4.map((g) => g.group.id), ["january"]);
-  assert.equal(jan4[0].days[0].date, "2027-01-03");
+  assert.equal(jan4[0].days[0].date, "2027-01-02");
   // The range row stays visible through its last day.
-  assert.equal(upcomingGroups("2027-01-10")[0].days[0].date, "2027-01-03");
+  assert.equal(upcomingGroups("2027-01-10")[0].days[0].date, "2027-01-02");
   assert.equal(upcomingGroups("2027-01-15")[0].days[0].date, "2027-01-11");
   assert.equal(upcomingGroups("2027-01-20").length, 0);
 });
@@ -98,8 +98,8 @@ check("strip summary only announces what is still ahead", () => {
   assert.equal(stripSummary("2026-11-15"), "24.–25.12., 31.12.–1.1. und 11.–19.1. geschlossen · im Dezember auch dienstags geöffnet");
   assert.equal(stripSummary("2026-12-26"), "31.12.–1.1. und 11.–19.1. geschlossen · im Dezember auch dienstags geöffnet");
   assert.equal(stripSummary("2026-12-30"), "31.12.–1.1. und 11.–19.1. geschlossen");
-  assert.equal(stripSummary("2027-01-02"), "3.–10.1. täglich geöffnet · 11.–19.1. geschlossen");
-  assert.equal(stripSummary("2027-01-07"), "3.–10.1. täglich geöffnet · 11.–19.1. geschlossen");
+  assert.equal(stripSummary("2027-01-02"), "2.–10.1. täglich geöffnet · 11.–19.1. geschlossen");
+  assert.equal(stripSummary("2027-01-07"), "2.–10.1. täglich geöffnet · 11.–19.1. geschlossen");
   assert.equal(stripSummary("2027-01-12"), "11.–19.1. geschlossen");
   assert.equal(stripSummary("2027-01-20"), null);
 });

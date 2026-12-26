@@ -13,7 +13,7 @@
  * it is; closed for a week from Monday 11 January (Betriebsferien), back on
  * Wednesday 20 January. The banner therefore stays up through the closure.
  *
- * Founder 2026-12-26: open every day from Sunday 3 to Sunday 10 January. The
+ * Founder 2026-12-26: open every day from Saturday 2 to Sunday 10 January. The
  * rest days of Mon 4 and Tue 5 January are dropped, the hours stay.
  *
  * Only DEVIATIONS from the regular week (SITE.hours) are listed, plus the
@@ -72,7 +72,7 @@ export const HOLIDAY_DAYS: HolidayDay[] = [
   { date: "2026-12-29", group: "christmas", time: EVENING },
   { date: "2026-12-31", group: "christmas", holiday: "Silvester", time: null },
   { date: "2027-01-01", group: "christmas", holiday: "Neujahr", time: null },
-  { date: "2027-01-03", group: "january", holiday: "täglich, auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },
+  { date: "2027-01-02", group: "january", holiday: "täglich, auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },
   { date: "2027-01-11", group: "january", holiday: "Betriebsferien", time: null, until: "2027-01-19" },
 ];
 
@@ -105,7 +105,7 @@ export function shortLabel(iso: string): string {
   return `${WEEKDAYS_SHORT[weekday]} ${d}.${m}.`;
 }
 
-/** Row label, a range for `until` rows: two days "Mo 4. + Di 5.1.", longer "So 3. – So 10.1." */
+/** Row label, a range for `until` rows: two days "Mo 4. + Di 5.1.", longer "Sa 2. – So 10.1." */
 export function dayLabel(day: HolidayDay): string {
   if (!day.until) return shortLabel(day.date);
   const a = parts(day.date);
@@ -160,7 +160,7 @@ export function stripSummary(today: string): string | null {
   if (today <= "2027-01-01") closed.push("31.12.–1.1.");
   if (today <= "2027-01-19") closed.push("11.–19.1.");
   const parts: string[] = [];
-  if (today >= "2027-01-02" && today <= "2027-01-10") parts.push("3.–10.1. täglich geöffnet");
+  if (today >= "2027-01-02" && today <= "2027-01-10") parts.push("2.–10.1. täglich geöffnet");
   if (closed.length) {
     const list = closed.length > 1 ? `${closed.slice(0, -1).join(", ")} und ${closed[closed.length - 1]}` : closed[0];
     parts.push(`${list} geschlossen`);
