@@ -94,8 +94,8 @@ export function WinterHoursBanner({
                     key={day.date}
                     className="flex justify-between gap-3 border-b border-dashed border-[#FEF1A5]/20 pb-1.5 last:border-b-0 last:pb-0"
                   >
-                    <span className="whitespace-nowrap">
-                      {dayLabel(day)}
+                    <span className="min-w-0">
+                      <span className="whitespace-nowrap">{dayLabel(day)}</span>
                       {day.holiday ? (
                         <span className="block text-xs" style={{ opacity: 0.85 }}>
                           {day.holiday}
