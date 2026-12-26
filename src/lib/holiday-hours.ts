@@ -15,8 +15,9 @@
  * Founder 2026-12-26: open every day from Saturday 2 to Sunday 10 January. The
  * rest days of Mon 4 and Tue 5 January are dropped, the hours stay.
  *
- * Only DEVIATIONS from the regular week (SITE.hours) are listed, plus the
- * public holidays guests ask about even when nothing changes (26 Dec, 6 Jan).
+ * Until Christmas only DEVIATIONS from the regular week (SITE.hours) are
+ * listed. From 26 December to 19 January every day has a row, ordinary ones
+ * too: the weeks are unusual enough that guests ask (Founder 2026-12-26).
  *
  * Dates are ISO strings; the weekday is DERIVED, never written next to the
  * date. The summer banner of 2026 had a weekday written by hand that was
@@ -69,6 +70,7 @@ export const HOLIDAY_DAYS: HolidayDay[] = [
   { date: "2026-12-27", group: "christmas", time: EVENING },
   { date: "2026-12-28", group: "christmas", time: EVENING },
   { date: "2026-12-29", group: "christmas", time: EVENING },
+  { date: "2026-12-30", group: "christmas", time: EVENING },
   { date: "2026-12-31", group: "christmas", holiday: "Silvester", time: null },
   { date: "2027-01-01", group: "christmas", holiday: "Neujahr", time: null },
   { date: "2027-01-02", group: "january", holiday: "täglich, auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },

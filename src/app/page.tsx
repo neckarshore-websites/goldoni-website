@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { ORDERS_FROM, SITE } from "@/lib/site";
 import { DeliveryBanner } from "@/components/DeliveryBanner";
 import { FaqSection } from "@/components/FaqSection";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
@@ -44,6 +44,7 @@ export default function Home() {
           <>
             <strong className="font-medium">Auch nach Hause:</strong>{" "}
             Unsere ganze Karte, frisch zubereitet und zu Ihnen geliefert.
+            {" "}An&nbsp;Öffnungstagen online bestellbar ab {ORDERS_FROM} Uhr.
           </>
         }
       />

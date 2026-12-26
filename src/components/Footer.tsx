@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { ORDERS_FROM, SITE } from "@/lib/site";
 import { SpotifyLink } from "@/components/SpotifyLink";
 import { SocialIconLink } from "@/components/SocialIconLink";
 
@@ -92,6 +92,12 @@ export function Footer() {
                   );
                 })}
               </dl>
+              <p
+                className="mt-3 text-sm leading-snug"
+                style={{ color: "var(--color-noir-text-muted)" }}
+              >
+                Online bestellen an Öffnungstagen ab {ORDERS_FROM} Uhr.
+              </p>
               {/* Feiertags-Hinweis — aktuelle Zeiten immer auf Google Maps */}
               <p
                 className="mt-3 text-sm leading-snug"

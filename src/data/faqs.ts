@@ -14,7 +14,7 @@
  *    here and ship a commit.
  */
 
-import { SITE } from "@/lib/site";
+import { ORDERS_FROM, SITE } from "@/lib/site";
 
 export type Faq = {
   /** Displayed as <summary> and used as the JSON-LD Question name. */
@@ -39,7 +39,7 @@ export const FAQS: readonly Faq[] = [
   {
     question: "Bietet das Goldoni Lieferung an?",
     answer:
-      "Ja — über Wolt und Uber Eats. Beide Partner liefern in den Stuttgarter Westen und angrenzende Stadtteile. Die Bestelllinks sind auf unserer Startseite verlinkt.",
+      `Ja — über Wolt und Uber Eats. Beide Partner liefern in den Stuttgarter Westen und angrenzende Stadtteile. Über Wolt können Sie an unseren Öffnungstagen schon ab ${ORDERS_FROM} Uhr online bestellen. Die Bestelllinks sind auf unserer Startseite verlinkt.`,
   },
   {
     question: "Wo liegt das Ristorante Goldoni?",

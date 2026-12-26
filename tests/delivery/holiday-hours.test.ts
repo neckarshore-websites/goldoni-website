@@ -13,7 +13,8 @@ import {
   stripSummary,
   upcomingGroups,
 } from "../../src/lib/holiday-hours";
-import { SITE } from "../../src/lib/site";
+import { buildLlmsTxt } from "../../src/lib/llms";
+import { ORDERS_FROM, SITE } from "../../src/lib/site";
 
 /**
  * The winter holiday banner (Founder 2026-11-15, variant B). The 2026 summer
@@ -119,6 +120,22 @@ check("no hand-written text promises an earlier Sunday", () => {
   ];
   for (const [where, text] of texts) assert.doesNotMatch(text, /12:00|sonntags durchgehend/i, where);
   assert.match(FAQS[0].answer, /Mittwoch bis Sonntag von 18:00 bis 22:30 Uhr/);
+});
+
+check("online orders start at 17:30, half an hour before the doors (Founder 2026-12-26)", () => {
+  assert.equal(ORDERS_FROM, "17:30");
+  const delivery = FAQS.find((f) => /Lieferung/.test(f.question));
+  assert.match(delivery?.answer ?? "", /ab 17:30 Uhr/);
+  assert.match(buildLlmsTxt("de"), /Online bestellen .*ab 17:30 Uhr/);
+  assert.match(buildLlmsTxt("en"), /Order online .*from 17:30/);
+});
+
+check("26 Dec to 19 Jan: every day has a row, no gap a guest has to guess (Founder 2026-12-26)", () => {
+  const covers = (iso: string) => HOLIDAY_DAYS.some((d) => d.date <= iso && iso <= (d.until ?? d.date));
+  for (let t = Date.UTC(2026, 11, 26); t <= Date.UTC(2027, 0, 19); t += 86_400_000) {
+    const iso = new Date(t).toISOString().slice(0, 10);
+    assert.ok(covers(iso), `${iso} has no row`);
+  }
 });
 
 console.log(`\n${checks} checks passed`);
