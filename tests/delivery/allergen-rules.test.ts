@@ -35,7 +35,7 @@ const RULES: Rule[] = [
   { code: "A", why: "LMIV Anhang II Nr. 1 — glutenhaltiges Getreide",
     words: ["pizza", "pasta", "linguine", "tagliatelle", "ravioli", "lasagna", "tortellacci", "pappardelle", "sombreri", "gnocchi", "weizen", "brot"] },
   { code: "B", why: "Nr. 2 — Krebstiere",
-    words: ["gamberoni", "gamberi", "scampi", "aragosta", "astice", "hummer", "granchio", "garnele", "garnelen"] },
+    words: ["gamberoni", "gamberi", "gambero", "scampi", "aragosta", "astice", "hummer", "granchio", "garnele", "garnelen"] },
   { code: "C", why: "Nr. 3 — Eier",
     words: ["uova", "frittata", "zabaione", "soufflé", "tiramisù", "tiramisu"] },
   { code: "D", why: "Nr. 4 — Fische",
@@ -61,8 +61,6 @@ const AUSNAHMEN: { item: string; code: string; grund: string }[] = [];
 const OFFEN: { item: string; code: string; seit: string; frage: string }[] = [
   { item: "Tiramisù", code: "C", seit: "2026-09-17",
     frage: "Klassisch mit rohem Ei zubereitet? Dann fehlt C." },
-  { item: "Linguine con le cozze e rombo", code: "D", seit: "2026-12-26",
-    frage: "Steinbutt im Gericht, D (Fisch) steht nicht auf der Karte. Fehlt D?" },
 ];
 
 /** Benannte Pruefungen, damit die Suite zaehlbar ist (#145) und Fehlschlaege einen Namen tragen. */
