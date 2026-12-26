@@ -16,8 +16,8 @@
  * rest days of Mon 4 and Tue 5 January are dropped, the hours stay.
  *
  * Until Christmas only DEVIATIONS from the regular week (SITE.hours) are
- * listed. From 26 December to 19 January every day has a row, ordinary ones
- * too: the weeks are unusual enough that guests ask (Founder 2026-12-26).
+ * listed. From 26 December to 19 January every day is covered by a row,
+ * ordinary ones too: the weeks are unusual enough that guests ask (Founder 2026-12-26).
  *
  * Dates are ISO strings; the weekday is DERIVED, never written next to the
  * date. The summer banner of 2026 had a weekday written by hand that was
@@ -66,13 +66,8 @@ export const HOLIDAY_DAYS: HolidayDay[] = [
   { date: "2026-12-22", group: "december", time: EVENING },
   { date: "2026-12-24", group: "christmas", holiday: "Heiligabend", time: null },
   { date: "2026-12-25", group: "christmas", holiday: "1. Weihnachtstag", time: null },
-  { date: "2026-12-26", group: "christmas", holiday: "2. Weihnachtstag", time: EVENING },
-  { date: "2026-12-27", group: "christmas", time: EVENING },
-  { date: "2026-12-28", group: "christmas", time: EVENING },
-  { date: "2026-12-29", group: "christmas", time: EVENING },
-  { date: "2026-12-30", group: "christmas", time: EVENING },
-  { date: "2026-12-31", group: "christmas", holiday: "Silvester", time: null },
-  { date: "2027-01-01", group: "christmas", holiday: "Neujahr", time: null },
+  { date: "2026-12-26", group: "christmas", holiday: "täglich, auch am 2. Weihnachtstag (26.12.)", time: EVENING, until: "2026-12-30" },
+  { date: "2026-12-31", group: "christmas", holiday: "Silvester und Neujahr", time: null, until: "2027-01-01" },
   { date: "2027-01-02", group: "january", holiday: "täglich, auch an Heilige Drei Könige (6.1.)", time: EVENING, until: "2027-01-10" },
   { date: "2027-01-11", group: "january", holiday: "Betriebsferien", time: null, until: "2027-01-19" },
 ];
@@ -106,14 +101,16 @@ export function shortLabel(iso: string): string {
   return `${WEEKDAYS_SHORT[weekday]} ${d}.${m}.`;
 }
 
-/** Row label, a range for `until` rows: two days "Mo 4. + Di 5.1.", longer "Sa 2. – So 10.1." */
+/** Row label, a range for `until` rows: two days "Do 31.12. + Fr 1.1.", longer "Sa 2. – So 10.1." */
 export function dayLabel(day: HolidayDay): string {
   if (!day.until) return shortLabel(day.date);
   const a = parts(day.date);
   const b = parts(day.until);
   const days = Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86_400_000);
   const sep = days === 1 ? " + " : " – ";
-  return `${WEEKDAYS_SHORT[a.weekday]} ${a.d}.${sep}${WEEKDAYS_SHORT[b.weekday]} ${b.d}.${b.m}.`;
+  // The first month is named only when the range crosses into another one.
+  const month = a.m === b.m ? "" : `${a.m}.`;
+  return `${WEEKDAYS_SHORT[a.weekday]} ${a.d}.${month}${sep}${WEEKDAYS_SHORT[b.weekday]} ${b.d}.${b.m}.`;
 }
 
 /** "2027-01-13" -> "Mittwoch, 13. Januar" */
