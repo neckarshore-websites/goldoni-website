@@ -1,17 +1,17 @@
 {
   "repo": "neckarshore-websites/goldoni-website",
-  "audited_sha": "4ee84f35bb8329d3cfb235639b005733a33803f7",
+  "audited_sha": "6ca41216468fce20e2f90785f817d2bd83e847c5",
   "red": false,
   "red_detail": null,
   "tests": {
-    "total": 202,
+    "total": 209,
     "counting": "passed",
     "byType": {
-      "e2e": 39,
+      "e2e": 46,
       "unit": 163
     },
     "declared": {},
     "lenses": {}
   },
-  "updatedAt": "2026-12-26T19:42:47Z"
+  "updatedAt": "2026-12-27T12:46:42Z"
 }
