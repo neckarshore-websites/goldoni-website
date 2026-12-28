@@ -1,7 +1,7 @@
 {
   "title": "Wochenkarte",
   "intro": "Saisonal und frisch — was die Küche derzeit besonders empfiehlt. Die Karte ändert sich; sprechen Sie uns gerne an, wenn Sie Fragen zu einem Gericht haben.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "categories": [
     {
       "id": "antipasti",
@@ -9,18 +9,21 @@
       "subtitle": "Vorspeisen",
       "items": [
         {
-          "name": "Carpaccio di pescespada marinato agli agrumi calabresi su radicchio",
-          "description": "Mariniertes Schwertfischcarpaccio mit Zitrusvinaigrette auf Radicchiosalat",
-          "price": "16.50",
+          "name": "Zuppa di fagioli Borlotti alla Bud Spencer",
+          "description": "Borlotti-Bohnensuppe aus der Pfanne mit warmen Crostini",
+          "price": "14.50",
           "allergens": [
-            "D",
+            "I",
             "H"
+          ],
+          "diet": [
+            "vegetarian"
           ]
         },
         {
           "name": "Carpaccio di bresaola con rucola e petali di Grana Padano",
-          "description": "Luftgetrockneter Rinderschinken vom Black Angus auf Rucolabett und Granakäse-Raspeln",
-          "price": "16.00",
+          "description": "Luftgetrockneter Rinderschinken von Black Angus auf Rucolabett und Granakäse-Raspeln",
+          "price": "15.50",
           "allergens": [
             "G",
             "2",
@@ -50,35 +53,34 @@
       "subtitle": "Pasta & Pizza",
       "items": [
         {
-          "name": "Quadrati ripieni con cacio e pepe in crema Aurora",
-          "description": "Nudeln mit Käse-Pfeffer-Füllung an frischer Tomaten-Sahnecreme",
-          "price": "18.50",
+          "name": "Tortellacci ripieni al tartufo serviti in crema burro",
+          "description": "Nudeln mit Trüffelfüllung serviert an Buttersoße",
+          "price": "20.50",
           "allergens": [
             "A",
-            "D",
             "G",
             "I",
             "J",
             "N",
-            "B",
-            "S",
             "F",
-            "H"
+            "H",
+            "2",
+            "3"
           ]
         },
         {
-          "name": "Linguine con le cozze e rombo",
-          "description": "Linguine mit Miesmuscheln und Steinbuttstücken",
-          "price": "22.00",
+          "name": "Linguinecon le vongole veraci, cannolicchi ed i pomodorini",
+          "description": "Band Nudeln mit Venus und Schwertmuscheln an Weißwein-Kirschtomatensoße",
+          "price": "23.00",
           "allergens": [
             "A",
-            "D",
+            "C",
             "N"
           ]
         },
         {
-          "name": "Strozzapreti con le cosce di pollo in crema di pomodoro",
-          "description": "Priesterwürger mit „Bio“-Hähnchenkeule in einer Tomatensoße",
+          "name": "Gnocchi di patata con coscietta di coniglio al pomodoro",
+          "description": "Kartoffelngnocchi mit Kanichenkeule in einer Tomatensoße",
           "price": "18.00",
           "allergens": [
             "A",
@@ -115,29 +117,28 @@
           ]
         },
         {
-          "name": "Fiorentina originale (1600 g) alla griglia",
-          "description": "Fiorentina-Steak (1600 g für 2 Personen) vom Lavastein-Grill",
+          "name": "Fiorentina originale (1400g) alla griglia",
+          "description": "Fiorentina-Steak (1400 g für 2 Personen) vom Lavastein-Grill",
           "price": "110.00",
           "allergens": [
             "G"
           ]
         },
         {
-          "name": "Filetti di orata al sughetto di limone",
-          "description": "Frische Royal Goldbrasse aus der Pfanne an Zitronensoße, dazu Beilage",
+          "name": "Freschissimi filetti di orata reale marinati alla mediterranea preparati sulla plancia",
+          "description": "frische Royal Goldbrassefilets vom Lavastein-Grill, dazu Beilage",
           "price": "32.00",
           "allergens": [
             "D"
           ]
         },
         {
-          "name": "Grigliata di pesce misto (gambero, salmone e rana pescatrice)",
-          "description": "Gemischte Fischplatte vom Grill (Lachs, Black-Tiger-Garnele und Seeteufel), mit Beilage",
-          "price": "38.00",
+          "name": "Medaglioni di rana pescatrice in crema di limone e pinoli",
+          "description": "Seeteufelmedaillons aus der Pfanne an Zitronen-Pininienkerne-Creme, mit Beilage",
+          "price": "35.00",
           "allergens": [
-            "B",
             "D",
-            "N"
+            "H"
           ]
         }
       ]
@@ -165,6 +166,16 @@
           "name": "Crème brûlée",
           "description": "Gebrannte Creme mit Karamellkruste",
           "price": "8.00",
+          "allergens": [
+            "A",
+            "C",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "name": "gefüllte Windbeutel umhüllt mit weißer Milchcreme",
+          "price": "8.50",
           "allergens": [
             "A",
             "C",
