@@ -13,6 +13,7 @@
           "description": "Borlotti-Bohnensuppe aus der Pfanne mit warmen Crostini",
           "price": "14.50",
           "allergens": [
+            "A",
             "I",
             "H"
           ],
@@ -22,7 +23,7 @@
         },
         {
           "name": "Carpaccio di bresaola con rucola e petali di Grana Padano",
-          "description": "Luftgetrockneter Rinderschinken von Black Angus auf Rucolabett und Granakäse-Raspeln",
+          "description": "Luftgetrockneter Rinderschinken vom Black Angus auf Rucolabett und Granakäse-Raspeln",
           "price": "15.50",
           "allergens": [
             "G",
@@ -53,7 +54,7 @@
       "subtitle": "Pasta & Pizza",
       "items": [
         {
-          "name": "Tortellacci ripieni al tartufo serviti in crema burro",
+          "name": "Tortellacci ripieni al tartufo serviti in crema di burro",
           "description": "Nudeln mit Trüffelfüllung serviert an Buttersoße",
           "price": "20.50",
           "allergens": [
@@ -69,8 +70,8 @@
           ]
         },
         {
-          "name": "Linguinecon le vongole veraci, cannolicchi ed i pomodorini",
-          "description": "Band Nudeln mit Venus und Schwertmuscheln an Weißwein-Kirschtomatensoße",
+          "name": "Linguine con le vongole veraci, cannolicchi ed i pomodorini",
+          "description": "Bandnudeln mit Venus- und Schwertmuscheln an Weißwein-Kirschtomatensoße",
           "price": "23.00",
           "allergens": [
             "A",
@@ -80,7 +81,7 @@
         },
         {
           "name": "Gnocchi di patata con coscietta di coniglio al pomodoro",
-          "description": "Kartoffelngnocchi mit Kanichenkeule in einer Tomatensoße",
+          "description": "Kartoffelngnocchi mit Kaninchenkeule in einer Tomatensoße",
           "price": "18.00",
           "allergens": [
             "A",
@@ -117,7 +118,7 @@
           ]
         },
         {
-          "name": "Fiorentina originale (1400g) alla griglia",
+          "name": "Fiorentina originale (1400 g) alla griglia",
           "description": "Fiorentina-Steak (1400 g für 2 Personen) vom Lavastein-Grill",
           "price": "110.00",
           "allergens": [
@@ -126,7 +127,7 @@
         },
         {
           "name": "Freschissimi filetti di orata reale marinati alla mediterranea preparati sulla plancia",
-          "description": "frische Royal Goldbrassefilets vom Lavastein-Grill, dazu Beilage",
+          "description": "Frische Royal-Goldbrassefilets vom Lavastein-Grill, dazu Beilage",
           "price": "32.00",
           "allergens": [
             "D"
@@ -134,7 +135,7 @@
         },
         {
           "name": "Medaglioni di rana pescatrice in crema di limone e pinoli",
-          "description": "Seeteufelmedaillons aus der Pfanne an Zitronen-Pininienkerne-Creme, mit Beilage",
+          "description": "Seeteufelmedaillons aus der Pfanne an Zitronen-Pinienkern-Creme, mit Beilage",
           "price": "35.00",
           "allergens": [
             "D",
@@ -174,13 +175,17 @@
           ]
         },
         {
-          "name": "gefüllte Windbeutel umhüllt mit weißer Milchcreme",
+          "name": "Nuvole di bignè in manto di crema di latte",
+          "description": "Gefüllte Windbeutel umhüllt mit weißer Milchcreme",
           "price": "8.50",
           "allergens": [
             "A",
             "C",
             "G",
             "H"
+          ],
+          "diet": [
+            "vegetarian"
           ]
         }
       ]
