@@ -154,7 +154,8 @@ async function main(): Promise<void> {
     assert.equal(mailErrorCodes({ code: "ECONNREFUSED" }), "ECONNREFUSED");
   });
 
-  console.log(`\ncontact-log: ${checks} checks passed`);
+  // The line the estate counter reads (tsx handler in e2e.yml).
+  console.log(`${checks} passed, 0 failed`);
 }
 
 main().catch((error) => {
