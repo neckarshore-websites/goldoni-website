@@ -13,7 +13,7 @@
  *
  * Format: https://llmstxt.org — H1, blockquote summary, then H2 link lists.
  */
-import { SITE } from "@/lib/site";
+import { ORDERS_FROM, SITE } from "@/lib/site";
 import type { Menu } from "@/lib/menu";
 import { formatPrice } from "@/lib/price";
 import empfehlungskarte from "@/data/empfehlungskarte.json";
@@ -24,11 +24,13 @@ export type LlmsLang = "de" | "en";
 const WEEKLY = empfehlungskarte as Menu;
 
 const DAYS_EN: Record<string, string> = {
+  "Mi - So": "Wednesday to Sunday",
   "Mi - Sa": "Wednesday to Saturday",
   So: "Sunday",
   "Mo + Di": "Monday and Tuesday",
 };
 const DAYS_DE: Record<string, string> = {
+  "Mi - So": "Mittwoch bis Sonntag",
   "Mi - Sa": "Mittwoch bis Samstag",
   So: "Sonntag",
   "Mo + Di": "Montag und Dienstag",
@@ -104,7 +106,7 @@ export function buildLlmsTxt(lang: LlmsLang): string {
       `Öffnungszeiten: ${hoursLine("de")}.`,
       `Telefon (auch für Reservierungen): ${SITE.phone}.`,
       `E-Mail: ${SITE.email}.`,
-      own ? `Online bestellen (Abholung und Lieferung): ${own.url}` : "",
+      own ? `Online bestellen (Abholung und Lieferung), an Öffnungstagen ab ${ORDERS_FROM} Uhr: ${own.url}` : "",
       markets.length ? `Außerdem bei: ${markets.join(", ")}.` : "",
       `ÖPNV: ${SITE.transit.type} ${SITE.transit.line}, ${SITE.transit.note}.`,
       "",
@@ -149,7 +151,7 @@ export function buildLlmsTxt(lang: LlmsLang): string {
     `Opening hours: ${hoursLine("en")}.`,
     `Phone (also for reservations): ${SITE.phone}.`,
     `Email: ${SITE.email}.`,
-    own ? `Order online (pickup and delivery): ${own.url}` : "",
+    own ? `Order online (pickup and delivery), on opening days from ${ORDERS_FROM}: ${own.url}` : "",
     markets.length ? `Also available on: ${markets.join(", ")}.` : "",
     `Public transport: ${SITE.transit.type} ${SITE.transit.line}, stop directly in front of the restaurant.`,
     "The website is in German; dish names are Italian with German descriptions.",

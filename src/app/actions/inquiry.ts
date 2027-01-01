@@ -5,6 +5,7 @@ import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { honeypotAusgeloest } from "@/lib/honeypot";
 import { LEGAL } from "@/lib/legal";
+import { mailErrorCodes } from "@/lib/mail-error";
 import {
   buildCustomerHtmlMail,
   buildCustomerTextMail,
@@ -357,8 +358,7 @@ export async function sendInquiry(
     });
     if (info.rejected.length > 0) {
       console.error(
-        "[Goldoni Inquiry] SMTP rejected recipient(s)",
-        info.rejected,
+        `[Goldoni Inquiry] owner mail refused for some recipients: ${mailErrorCodes(info.rejectedErrors?.[0])}`,
       );
       return {
         status: "error",
@@ -387,14 +387,13 @@ export async function sendInquiry(
       });
     } catch (err) {
       console.error(
-        "[Goldoni Inquiry] confirmation copy to guest failed (inquiry itself was delivered)",
-        err,
+        `[Goldoni Inquiry] confirmation copy to guest failed (inquiry itself was delivered): ${mailErrorCodes(err)}`,
       );
     }
 
     return { status: "success" };
   } catch (err) {
-    console.error("[Goldoni Inquiry] SMTP send threw", err);
+    console.error(`[Goldoni Inquiry] owner mail failed: ${mailErrorCodes(err)}`);
     return {
       status: "error",
       message: TRANSPORT_FAILURE_MESSAGE,

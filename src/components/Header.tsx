@@ -13,8 +13,10 @@ import { SearchButton } from "@/components/search/SearchButton";
  * an editorial frame around the page; its colour identity does not flip
  * with the user's theme. Tokens come from globals.css `--color-noir-*`.
  *
- * Mobile: two-row Header (main nav + sub-nav of secondary links).
- * Desktop: single-row Header with full nav inline.
+ * Below 72rem (1152px): two rows, main nav plus a sub-nav of the page links.
+ * From 72rem: one row with the links inline. The one row needs 1149px
+ * (measured 2026-12-27); until then it started at 768px and pushed the page
+ * up to 333px sideways on tablets. tests/e2e/page-width.spec.ts holds this.
  */
 export function Header() {
   return (
@@ -27,7 +29,7 @@ export function Header() {
         color: "var(--color-noir-text)",
       }}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 sm:px-12">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 min-[390px]:gap-4 min-[390px]:px-6 sm:px-12">
         {/* Logo / Wordmark with Salmon accent dot */}
         <Link
           href="/"
@@ -55,12 +57,12 @@ export function Header() {
 
         {/* Desktop nav — active link wears its brand colour as a pill. */}
         <NavLinks
-          className="hidden items-center gap-2 md:flex"
+          className="hidden items-center gap-2 min-[72rem]:flex"
           linkClassName="px-3 py-1.5 text-sm"
         />
 
         {/* Right cluster — order: Reservieren | Spotify | ThemeToggle (far right) */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 min-[390px]:gap-2">
           {/* Mobile: phone-CTA (compact). Desktop: Reservieren-CTA. */}
           <a
             href={`tel:${SITE.phone}`}
@@ -89,8 +91,9 @@ export function Header() {
           {/* Site search — Cmd/Ctrl+K or click. Noir styling matches the header. */}
           <SearchButton />
 
-          {/* Hausplaylist — monochrome by default, lights up Spotify-green on hover */}
-          <SpotifyLink variant="icon" />
+          {/* Hausplaylist — monochrome by default, lights up Spotify-green on hover.
+              Below 360px there is no room for it; the footer carries the same link. */}
+          <SpotifyLink variant="icon" className="max-[359px]:hidden" />
 
           {/* ThemeToggle — always at the absolute far right */}
           <ThemeToggle />
@@ -98,14 +101,15 @@ export function Header() {
       </nav>
 
       {/* Mobile sub-nav — same brand-pill logic, smaller pills.
-          The five links need about 490px, so on every phone the row scrolls.
+          The five links need about 490px, so on every phone the row scrolls;
+          on a tablet it fits and stands centred.
           It starts at the first link: centred overflow cut "Wochenkarte" off
           on the left, where nobody can scroll to (agent-bridge#62). The auto
           margins centre the row again as soon as it fits. The scrollbar is
           hidden, so the fade on the right edge says that there is more; the
           end padding lets the last link scroll clear of it. */}
       <div
-        className="border-t px-4 py-2 md:hidden"
+        className="border-t px-4 py-2 min-[72rem]:hidden"
         style={{ borderColor: "var(--color-noir-border)" }}
       >
         <NavLinks

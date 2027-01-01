@@ -14,7 +14,7 @@
  *    here and ship a commit.
  */
 
-import { SITE } from "@/lib/site";
+import { ORDERS_FROM, SITE } from "@/lib/site";
 
 export type Faq = {
   /** Displayed as <summary> and used as the JSON-LD Question name. */
@@ -30,16 +30,16 @@ export const FAQS: readonly Faq[] = [
   {
     question: "Wann hat das Ristorante Goldoni geöffnet?",
     answer:
-      "Mittwoch bis Samstag von 18:00 bis 22:30 Uhr. Sonntags durchgehend von 12:00 bis 22:30 Uhr. Montag und Dienstag haben wir geschlossen.",
+      "Mittwoch bis Sonntag von 18:00 bis 22:30 Uhr. Montag und Dienstag haben wir geschlossen.",
   },
   {
     question: "Wie kann ich einen Tisch reservieren?",
-    answer: `Am liebsten per Telefon unter ${SITE.phoneDisplay}. Wir nehmen Reservierungen während unserer Öffnungszeiten entgegen — Mi–Sa ab 18:00 Uhr und sonntags durchgehend ab 12:00 Uhr.`,
+    answer: `Am liebsten per Telefon unter ${SITE.phoneDisplay}. Wir nehmen Reservierungen während unserer Öffnungszeiten entgegen — Mittwoch bis Sonntag ab 18:00 Uhr.`,
   },
   {
     question: "Bietet das Goldoni Lieferung an?",
     answer:
-      "Ja — über Wolt und Uber Eats. Beide Partner liefern in den Stuttgarter Westen und angrenzende Stadtteile. Die Bestelllinks sind auf unserer Startseite verlinkt.",
+      `Ja — über Wolt und Uber Eats. Beide Partner liefern in den Stuttgarter Westen und angrenzende Stadtteile. Über Wolt können Sie an unseren Öffnungstagen schon ab ${ORDERS_FROM} Uhr online bestellen. Die Bestelllinks sind auf unserer Startseite verlinkt.`,
   },
   {
     question: "Wo liegt das Ristorante Goldoni?",
